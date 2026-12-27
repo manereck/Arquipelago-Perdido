@@ -1,0 +1,497 @@
+# Arquipélago Perdido — Architecture Guide
+
+**Documento:** `ARCHITECTURE.md`  
+**Versão do documento:** `1.1`
+**Estado:** Diretriz de arquitetura em evolução  
+**Base de referência:** Projeto V9 e reorganização V10 testada pelo responsável em 27/12/2026
+
+---
+
+## 1. Objetivo deste documento
+
+Este documento define os princípios técnicos e a organização pretendida para o desenvolvimento de **Arquipélago Perdido**.
+
+Ele serve como referência para:
+
+- Manter o código organizado e compreensível.
+- Evitar que sistemas diferentes assumam responsabilidades uns dos outros.
+- Permitir que o projeto cresça sem exigir reescritas constantes.
+- Orientar o trabalho de pessoas e ferramentas de IA que contribuam com o projeto.
+- Registrar decisões já tomadas e distinguir essas decisões de propostas ainda não aprovadas.
+
+Este documento é uma diretriz de trabalho. Ele não significa que toda a arquitetura descrita já esteja implementada.
+
+## 2. Como vamos trabalhar
+
+O desenvolvimento é uma colaboração entre o responsável pelo projeto e o assistente técnico.
+
+### Responsabilidades do responsável pelo projeto
+
+- Definir a visão e as prioridades do jogo.
+- Aprovar ou rejeitar propostas técnicas e de design.
+- Decidir a ordem das próximas etapas.
+- Testar o jogo e avaliar a experiência real.
+- Informar quais sistemas e comportamentos já foram testados e aprovados.
+
+### Responsabilidades do assistente técnico
+
+- Inspecionar o projeto e explicar o estado técnico encontrado.
+- Identificar riscos, inconsistências e oportunidades de melhoria.
+- Apresentar alternativas e recomendar um caminho com justificativa.
+- Planejar mudanças em etapas pequenas e verificáveis.
+- Ajudar a implementar as decisões aprovadas.
+- Não substituir decisões do responsável pelo projeto por preferências próprias.
+
+### Regra de aprovação
+
+Uma recomendação não se torna uma decisão automaticamente. Mudanças estruturais, alterações de mecânicas e substituições de tecnologia devem ser explicadas e aprovadas antes de serem tratadas como definitivas.
+
+Quando houver dúvida, preservar o comportamento existente é preferível a fazer uma alteração ampla sem validação.
+
+## 3. Estado conhecido do projeto V9
+
+A V9 enviada contém:
+
+- Projeto C# com `TargetFramework` configurado como `net10.0`.
+- `Nullable` e `ImplicitUsings` habilitados.
+- Dependência `Raylib-cs` na versão `6.1.1`.
+- Namespace principal observado: `Arquipelago`.
+- Código organizado atualmente em arquivos como `Game.cs`, `GameExtra.cs`, `Areas.cs`, `Area.cs`, `Combat.cs`, `Inventory.cs`, `Art.cs`, `Audio.cs`, `Menu.cs`, `Polish.cs` e `Delivery4.cs`.
+
+A V9 já possui sistemas de jogo implementados e testados pelo responsável pelo projeto. A reorganização não deve ser interpretada como motivo para descartar esses sistemas.
+
+### Sistemas considerados aprovados pelo responsável até o momento
+
+- Progressão atual da Costa Verde.
+- Movimentação do personagem.
+- Combate.
+- Ajuste atual de dificuldade.
+- Colisões e interações testadas pelo responsável.
+
+Esses sistemas devem ser preservados durante a reorganização, salvo quando uma mudança for discutida e aprovada.
+
+### Limite da inspeção
+
+A lista acima registra o que foi identificado no pacote e o que foi informado pelo responsável. Não representa uma auditoria completa de todos os comportamentos internos ou uma garantia de ausência de bugs.
+
+## 4. Decisões técnicas e artísticas aprovadas
+
+| Tema | Decisão |
+|---|---|
+| Linguagem | C# |
+| Biblioteca de jogo | Raylib-cs |
+| Versão observada da biblioteca na V9 | 6.1.1 |
+| Framework alvo observado | .NET 10 (`net10.0`) |
+| Editor de mapas planejado | Tiled |
+| Formato de exportação dos mapas | JSON |
+| Orientação do mapa | Orthogonal / top-down |
+| Tile base | 16 × 16 pixels |
+| Dimensão dos objetos | Variável; não precisa ser múltipla de 16 |
+| Direção visual | Pixel art simples |
+| Estratégia de migração | Reorganização completa da estrutura antes de continuar a expansão de conteúdo |
+| Preservação | Manter os sistemas já aprovados e migrá-los com validação |
+
+### Observação sobre tiles e sprites
+
+O tile de 16 × 16 pixels é a unidade básica do terreno, não uma restrição para todos os elementos.
+
+Exemplos possíveis:
+
+- Arbusto: 16 × 16.
+- Pedra: 16 × 16 ou 32 × 32.
+- Árvore: 32 × 48 ou maior.
+- Personagem: dimensões próprias, definidas pelo desenho e pela animação.
+- Construções: dimensões adequadas à sua escala no cenário.
+
+As dimensões finais dos sprites serão definidas durante a produção visual, mantendo consistência de escala e alinhamento.
+
+## 5. Política de versionamento
+
+O projeto utilizará versionamento separado para o jogo, para a documentação e para os registros do Git. Esses números têm finalidades diferentes e não devem ser confundidos.
+
+### 5.1 Versão do jogo
+
+Adotar o formato `MAJOR.MINOR.PATCH`, mantendo o projeto em `0.x.x` enquanto estiver em desenvolvimento.
+
+- **MAJOR:** mudança ampla que marque uma nova etapa de produto ou uma quebra importante de compatibilidade. A versão `1.0.0` será reservada para a primeira versão estável definida pelo responsável pelo projeto.
+- **MINOR:** etapa relevante, novo conjunto de funcionalidades ou marco de desenvolvimento compatível com a direção existente.
+- **PATCH:** correções e ajustes pequenos que não representem uma nova etapa de funcionalidades.
+
+Exemplos ilustrativos:
+
+| Versão | Uso possível |
+|---|---|
+| `0.10.0` | Marco de reorganização estrutural validado |
+| `0.10.1` | Correção pequena após esse marco |
+| `0.11.0` | Próxima etapa relevante de desenvolvimento |
+| `1.0.0` | Primeira versão estável, quando aprovada |
+
+Os exemplos não registram automaticamente versões já lançadas. A numeração inicial e cada incremento devem ser confirmados pelo responsável pelo projeto. Uma versão só será marcada como estável depois de compilada, executada e testada pelo responsável.
+
+### 5.2 Versão da documentação
+
+Os documentos terão numeração própria, independente da versão do jogo. Este `ARCHITECTURE.md` passa a ser a versão `1.1`.
+
+Incrementar a versão do documento quando houver alteração relevante em decisões, regras ou estrutura documental. Correções de digitação ou formatação podem ser feitas sem incremento, a critério do responsável pelo projeto.
+
+### 5.3 Git, commits e tags
+
+O Git será utilizado para manter o histórico das alterações e permitir recuperar estados anteriores do projeto.
+
+- Criar commits pequenos, com mensagens que expliquem a alteração realizada.
+- Criar uma tag Git para cada versão do jogo considerada estável, usando o mesmo número, por exemplo `v0.10.0`.
+- Não criar tags de versão estável antes da validação pelo responsável.
+- Manter versões anteriores recuperáveis; não sobrescrever um marco aprovado sem preservar seu histórico.
+- Antes de uma reorganização ou mudança estrutural ampla, registrar um commit de referência e confirmar que existe uma cópia de segurança recuperável.
+
+### 5.4 Registro de cada versão
+
+Para cada marco de versão, registrar em um histórico de mudanças: número da versão, data, resumo das alterações, motivo, estado dos testes e responsável pela aprovação. Distinguir claramente o que foi implementado, o que foi apenas planejado e o que foi efetivamente testado.
+
+## 6. Princípios de arquitetura
+
+### 5.1 Separação de responsabilidades
+
+Cada módulo deve ter uma função clara. Por exemplo:
+
+- O mapa descreve onde estão os elementos.
+- O sistema de interação define como o jogador interage com eles.
+- O sistema de colisão determina quais áreas bloqueiam movimento.
+- As entidades representam personagens, inimigos e objetos com comportamento.
+- A interface apresenta informações ao jogador.
+
+Evitar concentrar construção de mapas, regras de combate, inventário e interface em uma única classe.
+
+### 5.2 Modularidade sem complexidade desnecessária
+
+A arquitetura deve ser modular, mas simples de entender. Não implementar ECS, abstrações genéricas ou sistemas sofisticados sem uma necessidade concreta.
+
+Preferir classes e componentes pequenos, com interfaces claras, antes de introduzir padrões mais complexos.
+
+### 5.3 Dados separados do comportamento
+
+Sempre que fizer sentido, conteúdo que muda frequentemente deve ficar em arquivos de dados, não codificado diretamente em C#.
+
+Exemplos:
+
+- Posição de objetos no mapa.
+- Identificadores de áreas e pontos de entrada.
+- Propriedades de objetos colocados no cenário.
+- Dados de itens, inimigos e recursos.
+
+As regras de funcionamento continuam no código.
+
+### 5.4 Mudanças verificáveis
+
+Cada etapa de reorganização deve terminar com compilação e teste. Evitar combinar uma grande refatoração com novas mecânicas ou alterações de balanceamento.
+
+### 5.5 Fonte de verdade
+
+- O código e os arquivos atuais do repositório são a fonte de verdade sobre o que está implementado.
+- Este documento registra as diretrizes e decisões de arquitetura.
+- O responsável pelo projeto tem a palavra final sobre prioridades e decisões.
+- Se o código divergir deste documento, registrar a divergência e decidir se o código deve ser atualizado ou se a diretriz deve mudar.
+
+## 7. Estrutura de pastas pretendida
+
+A estrutura abaixo é o destino proposto para a reorganização. Os nomes podem ser ajustados durante a migração, desde que as responsabilidades permaneçam claras.
+
+```text
+ArquipelagoPerdido/
+│
+├── ArquipelagoPerdido.csproj
+│
+├── src/
+│   ├── Core/
+│   │   ├── Game.cs
+│   │   ├── GameState.cs
+│   │   ├── SceneManager.cs
+│   │   └── AssetManager.cs
+│   │
+│   ├── World/
+│   │   ├── MapLoader.cs
+│   │   ├── MapRenderer.cs
+│   │   ├── MapManager.cs
+│   │   ├── Tilemap/
+│   │   └── Transitions/
+│   │
+│   ├── Entities/
+│   │   ├── Player/
+│   │   ├── Enemies/
+│   │   ├── NPCs/
+│   │   └── Objects/
+│   │
+│   ├── Systems/
+│   │   ├── Combat/
+│   │   ├── Collision/
+│   │   ├── Interaction/
+│   │   ├── Inventory/
+│   │   ├── Quest/
+│   │   ├── Audio/
+│   │   └── Save/
+│   │
+│   ├── UI/
+│   └── Program.cs
+│
+├── content/
+│   ├── Maps/
+│   │   └── CostaVerde/
+│   ├── Tilesets/
+│   ├── Sprites/
+│   ├── Characters/
+│   ├── Enemies/
+│   ├── Objects/
+│   ├── Audio/
+│   └── Fonts/
+│
+├── docs/
+│   ├── ARCHITECTURE.md
+│   ├── ART_GUIDE.md
+│   ├── MAP_GUIDE.md
+│   └── GAME_DESIGN.md
+│
+└── tools/
+```
+
+### Responsabilidade das áreas principais
+
+| Pasta | Responsabilidade |
+|---|---|
+| `Core` | Inicialização, ciclo principal, estados e recursos compartilhados |
+| `World` | Carregamento, renderização e gerenciamento dos mapas |
+| `Entities` | Jogador, inimigos, NPCs e objetos com identidade/comportamento |
+| `Systems` | Regras de combate, colisão, interação, inventário, missões, áudio e salvamento |
+| `UI` | Menus, HUD, inventário visual e demais interfaces |
+| `content` | Mapas, imagens, tilesets, áudio e demais recursos |
+| `docs` | Documentação e decisões do projeto |
+| `tools` | Ferramentas auxiliares de produção |
+
+## 8. Organização dos mapas com Tiled
+
+### 7.1 Padrão geral
+
+- Editor: Tiled.
+- Orientação: Orthogonal.
+- Tile base: 16 × 16 pixels.
+- Exportação: JSON.
+- Cada setor será um mapa/arquivo independente.
+- Os mapas terão identificadores estáveis para transições e salvamento.
+
+Os setores continuam separados, conforme a decisão de projeto para a Costa Verde.
+
+### 7.2 Camadas recomendadas
+
+A configuração inicial de camadas será:
+
+1. `Ground` — grama, areia, terra, água e superfícies principais.
+2. `TerrainDetails` — variações e detalhes integrados ao terreno.
+3. `Decoration` — flores, folhas, pequenas pedras e detalhes sem comportamento.
+4. `Objects` — árvores, rochas, construções e objetos posicionados no mundo.
+5. `Collision` — formas de colisão invisíveis.
+6. `Interactions` — áreas e pontos de interação.
+7. `AbovePlayer` — partes de cenário que devem aparecer à frente do personagem.
+
+Pontos de entrada, saída e transição podem ser representados por objetos em um grupo próprio, por exemplo `Transitions`, ou por objetos com tipo/propriedades bem definidos. A implementação final será escolhida ao construir o carregador.
+
+### 7.3 Tiles, objetos e entidades
+
+Não colocar tudo no mesmo tile layer.
+
+- **Tiles de terreno:** superfícies repetíveis que formam o chão.
+- **Decoração:** detalhes visuais sem lógica própria.
+- **Objetos:** elementos posicionados no mapa, como árvores, pedras e construções.
+- **Entidades:** personagens, inimigos e NPCs que são instanciados pelo jogo.
+- **Interações:** objetos ou áreas com propriedades que permitem ações do jogador.
+- **Colisões:** formas separadas da arte visual, quando necessário.
+
+### 7.4 Propriedades de objetos
+
+Usar propriedades tipadas do Tiled para descrever objetos. Exemplos de propriedades possíveis:
+
+- `object_id`
+- `object_type`
+- `interaction_id`
+- `required_item`
+- `persistent`
+- `spawn_id`
+- `destination_map`
+- `destination_spawn`
+
+Os nomes definitivos devem ser padronizados antes de a produção de mapas em escala começar.
+
+Não duplicar regras complexas em propriedades do mapa. O JSON deve descrever o objeto e seus parâmetros; o C# implementa seu comportamento.
+
+### 7.5 Carregamento e renderização
+
+O fluxo planejado:
+
+1. O `MapManager` solicita um setor.
+2. O `MapLoader` lê o JSON exportado pelo Tiled.
+3. O carregador interpreta dimensões, tilesets, camadas e objetos.
+4. O jogo cria as estruturas internas de mapa, colisão, interação e transição.
+5. O `MapRenderer` desenha as camadas na ordem correta.
+6. Os sistemas de jogo atualizam os objetos e entidades.
+
+A implementação deve respeitar o formato JSON efetivamente exportado pela versão do Tiled usada no projeto. Não presumir campos ou índices sem validar um arquivo real de teste.
+
+## 9. Direção visual
+
+### Estilo aprovado
+
+Pixel art simples.
+
+Diretrizes:
+
+- Silhuetas claras e reconhecíveis.
+- Paletas controladas e coerentes.
+- Detalhes visuais econômicos.
+- Animações curtas e legíveis.
+- Boa distinção entre terreno, objetos, personagens, inimigos e elementos interativos.
+- Consistência de escala entre sprites e cenário.
+
+Cada ilha poderá ter sua própria paleta e identidade ambiental, mantendo a mesma linguagem visual geral.
+
+### Guia visual separado
+
+O documento `ART_GUIDE.md` deverá registrar, quando essas decisões forem definidas:
+
+- Paletas de cores.
+- Tamanho e escala dos personagens.
+- Regras de contorno e sombreamento.
+- Animações e quantidade de quadros.
+- Dimensões dos spritesheets.
+- Regras de transparência e alinhamento.
+- Padrões visuais de objetos interativos e obstáculos.
+
+Não fixar detalhes artísticos que ainda não foram aprovados.
+
+## 10. Regras de código e colaboração com IA
+
+Toda contribuição ao projeto deve seguir estas regras:
+
+1. Ler este documento antes de propor mudanças estruturais.
+2. Inspecionar o código existente antes de criar ou substituir arquivos.
+3. Não presumir que uma função, classe ou sistema existe sem verificar.
+4. Não substituir Raylib-cs ou outra tecnologia sem aprovação.
+5. Não remover funcionalidades existentes sem explicar o impacto e obter aprovação.
+6. Fazer alterações coerentes e limitadas por etapa.
+7. Informar quais arquivos foram criados, alterados ou removidos.
+8. Explicar como compilar e testar a mudança.
+9. Não declarar que algo foi testado se apenas foi inspecionado.
+10. Evitar renomeações e refatorações em massa sem plano de migração.
+11. Manter nomes consistentes e responsabilidades claras.
+12. Atualizar a documentação quando uma decisão aprovada mudar.
+
+### Formato recomendado para propostas técnicas
+
+Toda proposta relevante deve apresentar:
+
+- **Situação:** o que existe atualmente.
+- **Atenção:** qual problema ou oportunidade foi identificado.
+- **Alternativas:** opções viáveis.
+- **Recomendação:** caminho sugerido e justificativa.
+- **Impacto:** arquivos/sistemas afetados e riscos.
+- **Validação:** como confirmar que a mudança funcionou.
+
+## 11. Plano de reorganização
+
+A migração será completa em termos de estrutura, mas feita em etapas controladas.
+
+### Fase 1 — Inventário e cópia de segurança
+
+- Preservar a V9 original.
+- Registrar arquivos e dependências.
+- Identificar responsabilidades atuais.
+- Mapear dependências entre classes e arquivos.
+- Registrar como executar e testar a versão atual.
+
+**Critério de conclusão:** existe uma cópia recuperável e um inventário confiável.
+
+### Fase 2 — Estrutura e separação do código
+
+- Criar a estrutura de pastas aprovada.
+- Mover e dividir arquivos conforme responsabilidades.
+- Ajustar namespaces e referências.
+- Evitar alterações de comportamento durante a movimentação.
+
+**Critério de conclusão:** o projeto compila e mantém os comportamentos aprovados.
+
+### Fase 3 — Sistema de mapas
+
+- Criar um mapa de teste pequeno no Tiled.
+- Exportar para JSON.
+- Implementar leitura do formato real.
+- Renderizar tiles e camadas.
+- Implementar objetos, colisões e transições.
+- Validar desempenho e alinhamento.
+
+**Critério de conclusão:** um setor de teste é carregado pelo Tiled sem depender de construção manual do cenário em C#.
+
+### Fase 4 — Padrão visual e recursos
+
+- Definir o primeiro tileset de terreno.
+- Definir paleta inicial.
+- Criar ou adaptar sprites de teste.
+- Validar escala e legibilidade.
+
+**Critério de conclusão:** existe um conjunto visual mínimo coerente para construir um setor.
+
+### Fase 5 — Migração dos setores
+
+- Migrar os sete setores da Costa Verde.
+- Reproduzir objetos, colisões, interações e transições.
+- Conferir posições e pontos de entrada.
+- Comparar o comportamento com a V9.
+
+**Critério de conclusão:** a Costa Verde pode ser percorrida na nova estrutura.
+
+### Fase 6 — Validação dos sistemas existentes
+
+Testar, no mínimo:
+
+- Movimentação e câmera.
+- Colisões.
+- Interações.
+- Combate e inimigos.
+- Chefe da caverna.
+- Inventário e itens.
+- Missões.
+- Progressão e desbloqueios.
+- Menus e áudio.
+- Salvamento e carregamento.
+- Transições entre setores.
+
+**Critério de conclusão:** os sistemas aprovados continuam funcionando na arquitetura reorganizada.
+
+## 12. O que não está decidido neste documento
+
+Os itens abaixo permanecem abertos e não devem ser tratados como decisões finais:
+
+- Dimensão final de cada spritesheet.
+- Paletas definitivas de cada ilha.
+- Versão exata do Tiled a utilizar.
+- Biblioteca específica para desserialização de JSON.
+- Representação interna final dos tiles e objetos.
+- Estratégia final de otimização e carregamento de setores.
+- Convenção definitiva para todos os tipos/propriedades de objetos.
+- Necessidade de introduzir novas abstrações ou padrões arquiteturais.
+
+Essas decisões serão tomadas quando houver um caso concreto para avaliar.
+
+## 13. Registro de decisões
+
+| Data | Decisão | Estado |
+|---|---|---|
+| 27/12/2026 | Manter C# + Raylib-cs como base técnica da V9 | Aprovada como direção atual |
+| 27/12/2026 | Utilizar Tiled para edição de mapas | Aprovada |
+| 27/12/2026 | Exportar mapas em JSON | Aprovada |
+| 27/12/2026 | Utilizar tiles de terreno de 16 × 16 pixels e sprites de tamanhos variados | Aprovada |
+| 27/12/2026 | Adotar pixel art simples | Aprovada |
+| 27/12/2026 | Reorganizar a estrutura completa antes de expandir conteúdo | Aprovada |
+| 27/12/2026 | Preservar os sistemas já testados e aprovados | Aprovada |
+| 27/12/2026 | Adotar `MAJOR.MINOR.PATCH` para o jogo, versão independente para documentos e Git com tags para marcos estáveis | Aprovada |
+| 27/12/2026 | Registrar que a reorganização V10 foi testada pelo responsável | Teste informado pelo responsável; detalhes de validação não especificados neste documento |
+
+---
+
+**Princípio central do projeto:** construir uma base organizada e compreensível, sem perder o que já funciona. A arquitetura deve servir ao jogo e às decisões do responsável pelo projeto — não o contrário.
