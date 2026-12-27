@@ -1,22 +1,46 @@
 # Guia de mapas (Tiled)
 
-As sete áreas ficam em `content/Maps/CostaVerde`. Edite, salve (Ctrl+S) e rode `dotnet run`.
-Mantenha: ortogonal, 16x16, mapa finito, camadas em CSV, tilesets externos.
+Os sete setores da Costa Verde ficam em `content/Maps/CostaVerde`. Abra os arquivos `.tmj` no Tiled, edite e salve. Depois execute o jogo para conferir o resultado.
 
-| Camada | Uso |
-|---|---|
-| Ground, TerrainDetails, Decoration | tiles abaixo dos personagens |
-| AbovePlayer | tiles na frente dos personagens |
-| Objects, Interactions | objetos do tileset `objetos` |
-| Collision | retângulos que bloqueiam (água, paredes) |
-| Transitions | saídas (`destination_map`, `destination_spawn`) e pontos de chegada (ponto com nome) |
-| Enemies | pontos com `enemy_type`, `hp`, `speed`, `hide_flag` |
+## Configuração obrigatória
 
-Propriedades de objeto: `solid_w`, `solid_h`, `interaction_id`, `text`, `pickup_id` (único no jogo;
-`erva` volta a nascer), `hide_flag` (some quando a flag existe), `requires_flag` (só aparece com a flag),
-`order` e `symbol` (alavancas).
+- Orientação: **Orthogonal**.
+- Tile base: **16 × 16 pixels**.
+- Mapa: finito.
+- Formato: **JSON do Tiled (`.tmj`)**.
+- Camadas de tiles: manter os dados em **arrays JSON**. Não usar exportação CSV, pois o carregador atual espera arrays JSON.
+- Tilesets: manter os tilesets externos existentes e seus caminhos relativos.
 
-Interações: message, research_table, bench, chest, save, archaeologist, engineer, vista, collect,
-treasure, stele, breakable, cave, lever.
+## Camadas
 
-Os PNGs de `content/Sprites` servem só para ver os objetos no Tiled; o jogo os desenha por `Art.cs`.
+| Camada | Tipo | Uso |
+|---|---|---|
+| Ground | Tile layer | Base do terreno. |
+| TerrainDetails | Tile layer | Variações e detalhes do terreno abaixo dos personagens. |
+| Decoration | Tile layer | Decoração abaixo dos personagens. |
+| Objects | Object layer | Objetos posicionados a partir do tileset `objetos`. |
+| Collision | Object layer | Áreas/retângulos que bloqueiam o movimento. |
+| Interactions | Object layer | Objetos interativos. |
+| AbovePlayer | Tile layer | Elementos desenhados na frente dos personagens. |
+| Transitions | Object layer | Saídas (`destination_map`, `destination_spawn`) e pontos de chegada identificados por nome. |
+| Enemies | Object layer | Pontos de surgimento com propriedades como `enemy_type`, `hp`, `speed` e `hide_flag`, quando aplicável. |
+
+## Propriedades de objetos
+
+Propriedades usadas pelo projeto incluem `solid_w`, `solid_h`, `interaction_id`, `text`, `pickup_id` (identificador único no jogo; `erva` volta a nascer), `hide_flag` (some quando a flag existe), `requires_flag` (só aparece com a flag), `order` e `symbol` (alavancas). Preserve os nomes e tipos existentes ao editar objetos.
+
+## Tipos de interação
+
+Os tipos atualmente documentados incluem: `message`, `research_table`, `bench`, `chest`, `save`, `archaeologist`, `engineer`, `vista`, `collect`, `treasure`, `stele`, `breakable`, `cave` e `lever`.
+
+## Recursos visuais
+
+Os PNGs de `content/Sprites` são usados como referências visuais no Tiled; o jogo atualmente desenha esses objetos por meio de `Art.cs`. Não renomeie, mova ou substitua imagens/tilesets sem revisar suas referências nos mapas e no código.
+
+## Fluxo seguro de edição
+
+1. Faça um commit antes de uma alteração ampla nos mapas.
+2. Edite um setor por vez e salve em `.tmj`.
+3. Confirme que o Tiled manteve os tilesets externos e os arrays JSON.
+4. Execute o jogo e teste o setor alterado, suas colisões, interações e transições.
+5. Só depois de validar, registre a alteração no Git.

@@ -16,3 +16,26 @@ Use as categorias `Planejado`, `Implementado` e `Testado` com precisão. Uma alt
 - **Documentação:** atualização preparada com base no `ARCHITECTURE.md` publicado no repositório.
 - **Código do jogo:** nenhuma alteração.
 - **Validação no GitHub:** pendente de envio pelo responsável pelo projeto.
+
+## [Documentação 1.3] — 2026-12-27
+
+### Corrigido
+- README atualizado para refletir o estado atual do projeto, a documentação 1.3 e a etapa Tiled.
+- `docs/MAP_GUIDE.md` corrigido: o carregador atual espera camadas de tiles em arrays JSON nos arquivos `.tmj`; CSV não deve ser usado.
+- Estado do `ARCHITECTURE.md` atualizado para registrar os sete mapas Tiled e a validação funcional informada pelo responsável.
+
+### Adicionado
+- `docs/ART_GUIDE.md` como inventário inicial dos recursos visuais e roteiro para definir o padrão visual. As decisões artísticas ainda abertas permanecem explicitamente pendentes.
+
+### Estado
+- **Documentação:** atualização 1.3 preparada.
+- **Código do jogo:** nenhuma alteração.
+- **Mapas:** sete setores da Costa Verde carregados pelo Tiled; responsável informou validação funcional concluída.
+
+## [Jogo 0.11.0] — 2026-12-27
+
+### Implementado
+- Integração do carregamento dos sete setores da Costa Verde a partir de mapas Tiled.
+
+### Testado
+- Responsável pelo projeto informou que executou e validou os sete setores e que a versão está funcionando corretamente.

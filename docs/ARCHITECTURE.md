@@ -1,9 +1,9 @@
 # Arquipélago Perdido — Architecture Guide
 
 **Documento:** `ARCHITECTURE.md`  
-**Versão do documento:** `1.2`
+**Versão do documento:** `1.3`
 **Estado:** Diretriz de arquitetura em evolução  
-**Base de referência:** Projeto V9 e reorganização V10 testada pelo responsável em 27/12/2026
+**Base de referência:** V10 reorganizada, integração dos sete mapas da Costa Verde com Tiled e validação funcional informada pelo responsável em 27/12/2026
 
 ---
 
@@ -73,9 +73,17 @@ A V9 já possui sistemas de jogo implementados e testados pelo responsável pelo
 
 Esses sistemas devem ser preservados durante a reorganização, salvo quando uma mudança for discutida e aprovada.
 
+### Estado atualizado da V10 e da integração Tiled
+
+A versão de referência mais recente inclui a implementação do carregamento dos sete setores da Costa Verde a partir de mapas editados no Tiled. O histórico do repositório contém a tag `v0.11.0` para essa etapa. O responsável informou que executou e validou os sete setores e que o jogo está funcionando corretamente.
+
+A estrutura atual inclui, entre outros elementos, `src/World/Tilemap/MapLoader.cs`, `MapRenderer.cs` e `TileMap.cs`, além dos mapas `.tmj` em `content/Maps/CostaVerde` e dos tilesets em `content/Tilesets`.
+
+A validação funcional acima é registrada com base no teste informado pelo responsável; não equivale a uma certificação independente de todos os casos de uso ou de ausência de bugs.
+
 ### Limite da inspeção
 
-A lista acima registra o que foi identificado no pacote e o que foi informado pelo responsável. Não representa uma auditoria completa de todos os comportamentos internos ou uma garantia de ausência de bugs.
+A lista acima registra o que foi identificado nos arquivos recebidos e o que foi informado pelo responsável. Não representa uma auditoria completa de todos os comportamentos internos ou uma garantia de ausência de bugs.
 
 ## 4. Decisões técnicas e artísticas aprovadas
 
@@ -85,8 +93,8 @@ A lista acima registra o que foi identificado no pacote e o que foi informado pe
 | Biblioteca de jogo | Raylib-cs |
 | Versão observada da biblioteca na V9 | 6.1.1 |
 | Framework alvo observado | .NET 10 (`net10.0`) |
-| Editor de mapas planejado | Tiled |
-| Formato de exportação dos mapas | JSON |
+| Editor de mapas | Tiled (implementado e em uso) |
+| Formato dos mapas | JSON do Tiled (`.tmj`), com camadas tile em arrays JSON |
 | Orientação do mapa | Orthogonal / top-down |
 | Tile base | 16 × 16 pixels |
 | Dimensão dos objetos | Variável; não precisa ser múltipla de 16 |
@@ -133,7 +141,7 @@ Os exemplos não registram automaticamente versões já lançadas. A numeração
 
 ### 5.2 Versão da documentação
 
-Os documentos terão numeração própria, independente da versão do jogo. Este `ARCHITECTURE.md` passa a ser a versão `1.2`.
+Os documentos terão numeração própria, independente da versão do jogo. Este `ARCHITECTURE.md` passa a ser a versão `1.3`.
 
 Incrementar a versão do documento quando houver alteração relevante em decisões, regras ou estrutura documental. Correções de digitação ou formatação podem ser feitas sem incremento, a critério do responsável pelo projeto.
 
@@ -301,7 +309,9 @@ A situação deve ser atualizada após cada etapa de reorganização, com base n
 - Editor: Tiled.
 - Orientação: Orthogonal.
 - Tile base: 16 × 16 pixels.
-- Exportação: JSON.
+- Arquivos de mapa: JSON do Tiled (`.tmj`).
+- Camadas de tiles: arrays JSON, sem exportação CSV.
+- Os sete setores da Costa Verde já estão criados e carregados pelo jogo; o responsável informou que validou sua execução.
 - Cada setor será um mapa/arquivo independente.
 - Os mapas terão identificadores estáveis para transições e salvamento.
 
@@ -379,9 +389,15 @@ Diretrizes:
 
 Cada ilha poderá ter sua própria paleta e identidade ambiental, mantendo a mesma linguagem visual geral.
 
+### Estado visual atual e próxima etapa
+
+O projeto já contém um tileset de terreno (`content/Tilesets/terreno.png`) com imagem de 128 × 32 pixels, organizado como 8 colunas por 2 linhas de tiles de 16 × 16, além de um tileset de coleção de imagens para objetos (`objetos.tsj`) e sprites individuais em `content/Sprites`. Os sprites existentes têm dimensões variadas, conforme permitido pela decisão artística aprovada.
+
+Esses recursos são o ponto de partida, não um padrão visual final. A próxima etapa visual deve primeiro inventariar e avaliar os recursos existentes, depois definir escala/proporções, paleta, contorno, sombreamento, leitura de terreno e objetos, e por fim validar essas regras em uma cena pequena antes de produzir ou substituir grandes conjuntos de arte.
+
 ### Guia visual separado
 
-O documento `ART_GUIDE.md` deverá registrar, quando essas decisões forem definidas:
+O documento `ART_GUIDE.md` registra as regras visuais aprovadas e os pontos ainda em avaliação. As decisões só passam a ser obrigatórias depois de aprovadas pelo responsável. O guia deverá registrar:
 
 - Paletas de cores.
 - Tamanho e escala dos personagens.
@@ -450,7 +466,7 @@ A migração será completa em termos de estrutura, mas feita em etapas controla
 
 **Critério de conclusão:** o projeto compila e mantém os comportamentos aprovados.
 
-### Fase 3 — Sistema de mapas
+### Fase 3 — Sistema de mapas — implementada e validada pelo responsável
 
 - Criar um mapa de teste pequeno no Tiled.
 - Exportar para JSON.
@@ -459,9 +475,9 @@ A migração será completa em termos de estrutura, mas feita em etapas controla
 - Implementar objetos, colisões e transições.
 - Validar desempenho e alinhamento.
 
-**Critério de conclusão:** um setor de teste é carregado pelo Tiled sem depender de construção manual do cenário em C#.
+**Resultado registrado:** os sete setores da Costa Verde estão no Tiled e o responsável informou que validou a execução e as transições. A implementação está registrada no histórico como `v0.11.0`.
 
-### Fase 4 — Padrão visual e recursos
+### Fase 4 — Padrão visual e recursos — próxima etapa
 
 - Definir o primeiro tileset de terreno.
 - Definir paleta inicial.
@@ -470,16 +486,16 @@ A migração será completa em termos de estrutura, mas feita em etapas controla
 
 **Critério de conclusão:** existe um conjunto visual mínimo coerente para construir um setor.
 
-### Fase 5 — Migração dos setores
+### Fase 5 — Migração dos setores — concluída para a Costa Verde
 
 - Migrar os sete setores da Costa Verde.
 - Reproduzir objetos, colisões, interações e transições.
 - Conferir posições e pontos de entrada.
 - Comparar o comportamento com a V9.
 
-**Critério de conclusão:** a Costa Verde pode ser percorrida na nova estrutura.
+**Resultado registrado:** os sete setores da Costa Verde foram migrados para mapas Tiled e o responsável informou que percorreu/validou o conjunto. Novas alterações nos mapas devem preservar essa versão funcional.
 
-### Fase 6 — Validação dos sistemas existentes
+### Fase 6 — Validação dos sistemas existentes — validação inicial informada como concluída
 
 Testar, no mínimo:
 
@@ -495,7 +511,7 @@ Testar, no mínimo:
 - Salvamento e carregamento.
 - Transições entre setores.
 
-**Critério de conclusão:** os sistemas aprovados continuam funcionando na arquitetura reorganizada.
+**Resultado registrado:** o responsável informou que a versão atual está rodando corretamente após a integração dos mapas. Regressões devem ser verificadas sempre que mudanças futuras afetarem esses sistemas.
 
 ## 12. O que não está decidido neste documento
 
@@ -519,6 +535,9 @@ Essas decisões serão tomadas quando houver um caso concreto para avaliar.
 | 27/12/2026 | Manter C# + Raylib-cs como base técnica da V9 | Aprovada como direção atual |
 | 27/12/2026 | Utilizar Tiled para edição de mapas | Aprovada |
 | 27/12/2026 | Exportar mapas em JSON | Aprovada |
+| 27/12/2026 | Utilizar arquivos `.tmj` do Tiled com arrays JSON nas camadas de tiles | Implementada e validada pelo responsável |
+| 27/12/2026 | Registrar a integração dos sete setores da Costa Verde como etapa `v0.11.0` | Implementada e validada pelo responsável |
+| 27/12/2026 | Manter o padrão visual detalhado em `ART_GUIDE.md`, sem definir paleta e acabamento antes da avaliação dos recursos atuais | Diretriz aprovada; detalhes pendentes |
 | 27/12/2026 | Utilizar tiles de terreno de 16 × 16 pixels e sprites de tamanhos variados | Aprovada |
 | 27/12/2026 | Adotar pixel art simples | Aprovada |
 | 27/12/2026 | Reorganizar a estrutura completa antes de expandir conteúdo | Aprovada |

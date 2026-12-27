@@ -1,13 +1,27 @@
 # Arquipélago Perdido
 
-Projeto de jogo em C# (.NET 10) com Raylib-cs, focado na região da Costa Verde.
+Projeto de RPG de ação e exploração 2D top-down, desenvolvido em C# com .NET 10 e Raylib-cs. A região inicial em produção é a Costa Verde, composta por sete setores editados no Tiled.
 
-## Primeiro commit (V10)
-Este é o commit inicial do repositório, partindo da base testada da V9 e da reorganização estrutural da V10:
+## Estado atual
 
-- Reorganização de pastas e arquivos em `src/` (`Core`, `Entities`, `Systems`, `UI`, `World`) e `ArquipelagoPerdido.csproj`.
-- Inclusão da diretriz `docs/ARCHITECTURE.md` (v1.1), com a política de versionamento, regras de colaboração e plano de migração (incluindo mapas JSON no Tiled).
-- Adição do `.gitignore` para manter fora do Git pastas temporárias de compilação e pacotes `.zip`.
-- Preservação dos sistemas já implementados e testados na V9 como ponto de partida antes de novas expansões.
+- Base reorganizada a partir do protótipo V9 (marco estrutural V10).
+- Sete mapas da Costa Verde editados no Tiled e carregados pelo jogo.
+- Mapas armazenados como arquivos JSON do Tiled (`.tmj`), com tiles de terreno de 16 × 16 pixels.
+- Integração dos mapas registrada na tag `v0.11.0`; execução dos sete setores validada pelo responsável pelo projeto.
+- Diretrizes técnicas em [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) (versão 1.3).
+- Orientações de edição dos mapas em [`docs/MAP_GUIDE.md`](docs/MAP_GUIDE.md).
+- Histórico de alterações em [`CHANGELOG.md`](CHANGELOG.md).
 
-> Nota de histórico: o pacote de referência `arquipelago_perdido_v9.zip` permanece guardado fora do repositório como backup de segurança.
+## Estrutura principal
+
+- `src/`: código-fonte do jogo.
+- `content/Maps/CostaVerde/`: sete mapas da região inicial.
+- `content/Tilesets/`: tilesets usados pelo Tiled.
+- `content/Sprites/`: imagens de referência/recursos visuais.
+- `docs/`: arquitetura e guias de produção.
+
+## Executar localmente
+
+Com o SDK do .NET 10 instalado, na raiz do projeto: `dotnet restore`, `dotnet build` e `dotnet run`.
+
+Consulte o `docs/ARCHITECTURE.md` antes de propor mudanças estruturais.
