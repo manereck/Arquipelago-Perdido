@@ -1,7 +1,7 @@
 # Arquipélago Perdido — Architecture Guide
 
 **Documento:** `ARCHITECTURE.md`  
-**Versão do documento:** `1.1`
+**Versão do documento:** `1.2`
 **Estado:** Diretriz de arquitetura em evolução  
 **Base de referência:** Projeto V9 e reorganização V10 testada pelo responsável em 27/12/2026
 
@@ -39,8 +39,11 @@ O desenvolvimento é uma colaboração entre o responsável pelo projeto e o ass
 - Identificar riscos, inconsistências e oportunidades de melhoria.
 - Apresentar alternativas e recomendar um caminho com justificativa.
 - Planejar mudanças em etapas pequenas e verificáveis.
-- Ajudar a implementar as decisões aprovadas.
+- Revisar propostas, alterações e resultados produzidos por outras ferramentas ou pessoas.
+- Atualizar e manter a documentação conforme as decisões aprovadas.
 - Não substituir decisões do responsável pelo projeto por preferências próprias.
+- Não escrever, gerar ou modificar código do jogo, nem editar arquivos de implementação.
+- Não executar alterações no repositório; apresentar recomendações e alterações documentais para aprovação do responsável.
 
 ### Regra de aprovação
 
@@ -130,7 +133,7 @@ Os exemplos não registram automaticamente versões já lançadas. A numeração
 
 ### 5.2 Versão da documentação
 
-Os documentos terão numeração própria, independente da versão do jogo. Este `ARCHITECTURE.md` passa a ser a versão `1.1`.
+Os documentos terão numeração própria, independente da versão do jogo. Este `ARCHITECTURE.md` passa a ser a versão `1.2`.
 
 Incrementar a versão do documento quando houver alteração relevante em decisões, regras ou estrutura documental. Correções de digitação ou formatação podem ser feitas sem incremento, a critério do responsável pelo projeto.
 
@@ -146,11 +149,22 @@ O Git será utilizado para manter o histórico das alterações e permitir recup
 
 ### 5.4 Registro de cada versão
 
-Para cada marco de versão, registrar em um histórico de mudanças: número da versão, data, resumo das alterações, motivo, estado dos testes e responsável pela aprovação. Distinguir claramente o que foi implementado, o que foi apenas planejado e o que foi efetivamente testado.
+O histórico de mudanças do projeto será mantido em `CHANGELOG.md`, na raiz do repositório. O `ARCHITECTURE.md` registra as regras e decisões de arquitetura; o `CHANGELOG.md` registra o que mudou em cada versão.
+
+Para cada entrada relevante, registrar:
+
+- Versão do jogo ou da documentação afetada.
+- Data da alteração.
+- Resumo do que mudou.
+- Motivo da mudança, quando relevante.
+- Estado: planejado, implementado ou testado.
+- Responsável pela validação/aprovação, quando aplicável.
+
+Não registrar como implementado algo que esteja apenas planejado, nem como testado algo que não tenha sido executado e verificado.
 
 ## 6. Princípios de arquitetura
 
-### 5.1 Separação de responsabilidades
+### 6.1 Separação de responsabilidades
 
 Cada módulo deve ter uma função clara. Por exemplo:
 
@@ -162,13 +176,13 @@ Cada módulo deve ter uma função clara. Por exemplo:
 
 Evitar concentrar construção de mapas, regras de combate, inventário e interface em uma única classe.
 
-### 5.2 Modularidade sem complexidade desnecessária
+### 6.2 Modularidade sem complexidade desnecessária
 
 A arquitetura deve ser modular, mas simples de entender. Não implementar ECS, abstrações genéricas ou sistemas sofisticados sem uma necessidade concreta.
 
 Preferir classes e componentes pequenos, com interfaces claras, antes de introduzir padrões mais complexos.
 
-### 5.3 Dados separados do comportamento
+### 6.3 Dados separados do comportamento
 
 Sempre que fizer sentido, conteúdo que muda frequentemente deve ficar em arquivos de dados, não codificado diretamente em C#.
 
@@ -181,11 +195,11 @@ Exemplos:
 
 As regras de funcionamento continuam no código.
 
-### 5.4 Mudanças verificáveis
+### 6.4 Mudanças verificáveis
 
 Cada etapa de reorganização deve terminar com compilação e teste. Evitar combinar uma grande refatoração com novas mecânicas ou alterações de balanceamento.
 
-### 5.5 Fonte de verdade
+### 6.5 Fonte de verdade
 
 - O código e os arquivos atuais do repositório são a fonte de verdade sobre o que está implementado.
 - Este documento registra as diretrizes e decisões de arquitetura.
@@ -266,9 +280,23 @@ ArquipelagoPerdido/
 | `docs` | Documentação e decisões do projeto |
 | `tools` | Ferramentas auxiliares de produção |
 
+### Estrutura observada na V10 e estrutura pretendida
+
+A árvore apresentada acima representa o destino arquitetural planejado, não uma descrição literal de tudo que já existe na V10.
+
+Na V10 inspecionada, já existem áreas como `Core`, `World`, `Systems` e `UI`, além de diretórios preparados para expansão. Algumas subdivisões e responsabilidades ainda estão incompletas ou são apenas espaços reservados. A presença de uma pasta não significa que o respectivo sistema esteja implementado.
+
+Ao avaliar o estado atual, distinguir sempre:
+
+- **Existente:** arquivo, pasta ou funcionalidade encontrada no repositório.
+- **Parcial:** estrutura iniciada, mas ainda sem responsabilidade ou implementação completa.
+- **Planejado:** destino descrito neste documento, ainda não implementado.
+
+A situação deve ser atualizada após cada etapa de reorganização, com base no conteúdo real do repositório. Não marcar uma área como concluída apenas porque sua pasta foi criada.
+
 ## 8. Organização dos mapas com Tiled
 
-### 7.1 Padrão geral
+### 8.1 Padrão geral
 
 - Editor: Tiled.
 - Orientação: Orthogonal.
@@ -279,7 +307,7 @@ ArquipelagoPerdido/
 
 Os setores continuam separados, conforme a decisão de projeto para a Costa Verde.
 
-### 7.2 Camadas recomendadas
+### 8.2 Camadas recomendadas
 
 A configuração inicial de camadas será:
 
@@ -293,7 +321,7 @@ A configuração inicial de camadas será:
 
 Pontos de entrada, saída e transição podem ser representados por objetos em um grupo próprio, por exemplo `Transitions`, ou por objetos com tipo/propriedades bem definidos. A implementação final será escolhida ao construir o carregador.
 
-### 7.3 Tiles, objetos e entidades
+### 8.3 Tiles, objetos e entidades
 
 Não colocar tudo no mesmo tile layer.
 
@@ -304,7 +332,7 @@ Não colocar tudo no mesmo tile layer.
 - **Interações:** objetos ou áreas com propriedades que permitem ações do jogador.
 - **Colisões:** formas separadas da arte visual, quando necessário.
 
-### 7.4 Propriedades de objetos
+### 8.4 Propriedades de objetos
 
 Usar propriedades tipadas do Tiled para descrever objetos. Exemplos de propriedades possíveis:
 
@@ -321,7 +349,7 @@ Os nomes definitivos devem ser padronizados antes de a produção de mapas em es
 
 Não duplicar regras complexas em propriedades do mapa. O JSON deve descrever o objeto e seus parâmetros; o C# implementa seu comportamento.
 
-### 7.5 Carregamento e renderização
+### 8.5 Carregamento e renderização
 
 O fluxo planejado:
 
@@ -368,6 +396,12 @@ Não fixar detalhes artísticos que ainda não foram aprovados.
 ## 10. Regras de código e colaboração com IA
 
 Toda contribuição ao projeto deve seguir estas regras:
+
+### Regra específica para o ChatGPT neste projeto
+
+O ChatGPT atua como consultor técnico, revisor e apoio de documentação. Neste projeto, não deve escrever, gerar ou modificar código do jogo, nem editar diretamente os arquivos de implementação ou executar alterações no repositório. Pode analisar arquivos fornecidos, identificar problemas, explicar alternativas, recomendar próximos passos e preparar alterações em documentos como este `ARCHITECTURE.md`, sempre respeitando as decisões e a aprovação do responsável pelo projeto.
+
+### Regras gerais para pessoas e outras ferramentas de IA
 
 1. Ler este documento antes de propor mudanças estruturais.
 2. Inspecionar o código existente antes de criar ou substituir arquivos.
