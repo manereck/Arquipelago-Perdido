@@ -136,6 +136,26 @@
      "value": "457f36"
     }
    ]
+  },
+  {
+   "id": 12,
+   "properties": [
+    {
+     "name": "color",
+     "type": "string",
+     "value": "8fbf6a"
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "properties": [
+    {
+     "name": "color",
+     "type": "string",
+     "value": "88b864"
+    }
+   ]
   }
  ]
 }

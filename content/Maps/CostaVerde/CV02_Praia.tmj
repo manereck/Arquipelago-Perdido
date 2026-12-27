@@ -3123,9 +3123,14 @@
                  "name":"",
                  "properties":[
                         {
+                         "name":"hide_flag",
+                         "type":"string",
+                         "value":"leste"
+                        }, 
+                        {
                          "name":"interaction_id",
                          "type":"string",
-                         "value":"message"
+                         "value":"east_gate"
                         }, 
                         {
                          "name":"solid_h",
@@ -3136,11 +3141,6 @@
                          "name":"solid_w",
                          "type":"float",
                          "value":48
-                        }, 
-                        {
-                         "name":"text",
-                         "type":"string",
-                         "value":"Rochas grandes demais. Seriam necess\u00e1rios explosivos."
                         }],
                  "rotation":0,
                  "type":"",
@@ -3156,9 +3156,14 @@
                  "name":"",
                  "properties":[
                         {
+                         "name":"hide_flag",
+                         "type":"string",
+                         "value":"leste"
+                        }, 
+                        {
                          "name":"interaction_id",
                          "type":"string",
-                         "value":"message"
+                         "value":"east_gate"
                         }, 
                         {
                          "name":"solid_h",
@@ -3169,11 +3174,6 @@
                          "name":"solid_w",
                          "type":"float",
                          "value":48
-                        }, 
-                        {
-                         "name":"text",
-                         "type":"string",
-                         "value":"Rochas grandes demais. Seriam necess\u00e1rios explosivos."
                         }],
                  "rotation":0,
                  "type":"",
@@ -3189,9 +3189,14 @@
                  "name":"",
                  "properties":[
                         {
+                         "name":"hide_flag",
+                         "type":"string",
+                         "value":"leste"
+                        }, 
+                        {
                          "name":"interaction_id",
                          "type":"string",
-                         "value":"message"
+                         "value":"east_gate"
                         }, 
                         {
                          "name":"solid_h",
@@ -3202,11 +3207,6 @@
                          "name":"solid_w",
                          "type":"float",
                          "value":48
-                        }, 
-                        {
-                         "name":"text",
-                         "type":"string",
-                         "value":"Rochas grandes demais. Seriam necess\u00e1rios explosivos."
                         }],
                  "rotation":0,
                  "type":"",
@@ -3364,6 +3364,40 @@
                  "width":0,
                  "x":448,
                  "y":40
+                }, 
+                {
+                 "height":128,
+                 "id":234,
+                 "name":"saida_CV08",
+                 "properties":[
+                        {
+                         "name":"destination_map",
+                         "type":"string",
+                         "value":"CV08"
+                        }, 
+                        {
+                         "name":"destination_spawn",
+                         "type":"string",
+                         "value":"from_CV02"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":16,
+                 "x":880,
+                 "y":256
+                }, 
+                {
+                 "height":0,
+                 "id":235,
+                 "name":"from_CV08",
+                 "point":true,
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":830,
+                 "y":320
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -3495,7 +3529,7 @@
          "y":0
         }],
  "nextlayerid":10,
- "nextobjectid":234,
+ "nextobjectid":236,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.8.2",

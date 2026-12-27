@@ -40,7 +40,9 @@ partial class Game
         ("Derrote o Guardião", Flags.Contains("guardiao")),
         ("Recupere o artefato do Guardião", Flags.Contains("relicario")),
         ("Veja o vulcão no Mirante", Flags.Contains("vista")),
-        ("Conte a descoberta ao Arqueólogo", Flags.Contains("contou:vista"))
+        ("Conte a descoberta ao Arqueólogo", Flags.Contains("contou:vista")),
+        ($"Forje a Picareta de Ferro (minério {Math.Min(Count("minerio"), 4)}/4)", Flags.Contains("picareta2")),
+        ("Abra o caminho leste da praia", Flags.Contains("leste"))
     ];
 
     // Primeiro passo pendente depois do mais avançado já feito
@@ -56,7 +58,7 @@ partial class Game
     {
         if (!listOpen) return;
         var steps = Steps();
-        DrawRectangle(90, 40, 300, 190, new Color(20, 20, 30, 240));
+        DrawRectangle(90, 40, 300, 225, new Color(20, 20, 30, 240));
         DrawText("Objetivos (Tab fecha)", 104, 50, 10, Color.Gold);
         for (var i = 0; i < steps.Length; i++)
             DrawText((steps[i].Done ? "[x] " : "[  ] ") + steps[i].Text, 104, 70 + i * 17, 10, steps[i].Done ? Color.Green : Color.White);

@@ -1,6 +1,6 @@
 # Guia de mapas (Tiled)
 
-Os sete setores da Costa Verde ficam em `content/Maps/CostaVerde`. Abra os arquivos `.tmj` no Tiled, edite e salve. Depois execute o jogo para conferir o resultado.
+Os oito setores da Costa Verde ficam em `content/Maps/CostaVerde`. Abra os arquivos `.tmj` no Tiled, edite e salve. Depois execute o jogo para conferir o resultado.
 
 ## Configuração obrigatória
 
@@ -31,11 +31,11 @@ Propriedades usadas pelo projeto incluem `solid_w`, `solid_h`, `interaction_id`,
 
 ## Tipos de interação
 
-Os tipos atualmente documentados incluem: `message`, `research_table`, `bench`, `chest`, `save`, `archaeologist`, `engineer`, `vista`, `collect`, `treasure`, `stele`, `breakable`, `cave` e `lever`.
+Os tipos atualmente documentados incluem: `message`, `research_table`, `bench`, `chest`, `save`, `archaeologist`, `engineer`, `vista`, `collect`, `treasure`, `stele`, `breakable`, `cave`, `lever`, `east_gate` e `cherry`.
 
 ## Recursos visuais
 
-Os PNGs de `content/Sprites` são usados como referências visuais no Tiled; o jogo atualmente desenha esses objetos por meio de `Art.cs`. Não renomeie, mova ou substitua imagens/tilesets sem revisar suas referências nos mapas e no código.
+O jogo desenha cada sprite a partir de `content/Sprites/<nome>.png`; se o arquivo não existir, usa o desenho de `Art.cs`. Ao mudar o tamanho de um PNG usado no Tiled, atualize também o tileset `objetos` e confira a colisão (`solid_w`, `solid_h`).
 
 ## Fluxo seguro de edição
 

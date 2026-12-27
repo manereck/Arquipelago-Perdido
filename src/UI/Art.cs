@@ -130,6 +130,20 @@ static class Art
         stele.Box(2, 3, 12, 21, "8d9187"); stele.Box(4, 0, 8, 3, "8d9187");
         for (var y = 6; y < 20; y += 4) stele.Box(5, y, 6, 1, "26c6da");
         Tex["stele"] = stele.Done();
+        foreach (var fruit in new[] { false, true })
+        {
+            var t = new Canvas(48, 56);
+            t.Box(21, 30, 7, 26, "5d4037"); t.Box(22, 30, 2, 26, "8d6e63");
+            foreach (var (x, y, r) in new[] { (13, 28, 11), (35, 28, 11), (24, 32, 10), (17, 15, 12), (31, 15, 12), (24, 11, 11) })
+                t.Shaded(x, y, r, "d8739b", "f4a0c0", "ffd6e6");
+            if (fruit)
+                foreach (var (x, y) in new[] { (12, 30), (34, 32), (22, 22), (36, 18), (15, 14), (27, 36) })
+                { t.Ball(x, y, 2, "c62828"); t.Dot(x - 1, y - 1, "ffffff"); }
+            Tex[fruit ? "cherrytree" : "sakura"] = t.Done();
+        }
+        var ore = new Canvas(14, 12);
+        ore.Shaded(7, 7, 5, "37474f", "546e7a", "78909c"); ore.Box(4, 6, 2, 2, "ffab40"); ore.Box(8, 8, 2, 2, "ffab40"); ore.Box(8, 3, 2, 2, "ffd180");
+        Tex["ore"] = ore.Done();
         var plant = new Canvas(16, 16);
         plant.Box(7, 6, 2, 10, "33691e"); plant.Shaded(4, 10, 4, "1b5e20", "43a047", "9ccc65");
         plant.Shaded(12, 9, 4, "1b5e20", "43a047", "9ccc65"); plant.Shaded(8, 4, 4, "6a1b9a", "ab47bc", "e1bee7");
@@ -203,6 +217,22 @@ static class Art
         save.Box(2, 0, 3, 26, "eceff1"); save.Box(5, 2, 12, 9, "0288d1"); save.Box(5, 2, 12, 3, "4fc3f7");
         save.Ball(4, 25, 3, "78909c");
         Tex["save"] = save.Done();
+
+        LoadSprites();
+    }
+
+    // content/Sprites/<nome>.png, se existir, substitui o sprite gerado em código
+    static void LoadSprites()
+    {
+        var folder = Path.Combine(AppContext.BaseDirectory, "content", "Sprites");
+        foreach (var name in Tex.Keys.ToList())
+        {
+            var file = Path.Combine(folder, name + ".png");
+            if (!File.Exists(file)) continue;
+            var texture = LoadTexture(file);
+            if (texture.Id == 0) throw new InvalidDataException($"Sprite inválido: {name}.png");
+            Tex[name] = texture;
+        }
     }
 
     public static void Unload()
