@@ -220,34 +220,5 @@ static class Art
             new(x, y, t.Width * sx, t.Height * sy), new(t.Width * sx / 2, t.Height * sy), rot, Color.White);
     }
 
-    public static void Tile(string type, int x, int y, double time)
-    {
-        var n = (int)((uint)(x * 73856093 ^ y * 19349663) % 97);
-        int px = x * 16, py = y * 16;
-        var (baseColor, detail) = type switch
-        {
-            "6ab04c" => (n % 3 == 0 ? "64a847" : "6ab04c", "4e8c34"),
-            "e6cc8f" => ("e6cc8f", "cfb06e"),
-            "d7b377" => ("c9a066", "a98350"),
-            "4a8a3a" => (n % 3 == 0 ? "457f36" : "4a8a3a", "2f6325"),
-            "8d6e63" => ("8d6e63", "5d4037"),
-            "8a8f78" => ("8a8f78", "676b58"),
-            "3a3440" => ("3a3440", "57506a"),
-            _ => ("2e86c1", "7fc4ea")
-        };
-        DrawRectangle(px, py, 16, 16, Hex(baseColor));
-        if (type == "2e86c1")
-        {
-            var wave = (int)(MathF.Sin((float)time * 2 + x * 0.8f + y) * 3);
-            DrawRectangle(px + 4 + wave, py + 4 + n % 8, 7, 1, Hex(detail));
-            return;
-        }
-        DrawRectangle(px + n % 13, py + n % 11, 2, 1, Hex(detail));
-        DrawRectangle(px + n * 7 % 14, py + n * 3 % 14, 1, 2, Hex(detail));
-        if (type == "6ab04c" && n % 17 == 0)
-        {
-            DrawRectangle(px + 6, py + 6, 3, 3, Hex(n % 2 == 0 ? "fff176" : "f48fb1"));
-            DrawPixel(px + 7, py + 7, Color.White);
-        }
-    }
+
 }

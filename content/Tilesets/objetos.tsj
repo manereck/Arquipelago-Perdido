@@ -1,0 +1,408 @@
+{
+ "type": "tileset",
+ "version": "1.8",
+ "name": "objetos",
+ "tilewidth": 88,
+ "tileheight": 58,
+ "tilecount": 30,
+ "columns": 0,
+ "margin": 0,
+ "spacing": 0,
+ "grid": {
+  "orientation": "orthogonal",
+  "width": 1,
+  "height": 1
+ },
+ "tiles": [
+  {
+   "id": 0,
+   "image": "../Sprites/archaeologist.png",
+   "imagewidth": 16,
+   "imageheight": 24,
+   "properties": [
+    {
+     "name": "object_type",
+     "type": "string",
+     "value": "archaeologist"
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "image": "../Sprites/boat.png",
+   "imagewidth": 88,
+   "imageheight": 58,
+   "properties": [
+    {
+     "name": "object_type",
+     "type": "string",
+     "value": "boat"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "image": "../Sprites/chest.png",
+   "imagewidth": 18,
+   "imageheight": 14,
+   "properties": [
+    {
+     "name": "object_type",
+     "type": "string",
+     "value": "chest"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "image": "../Sprites/d_bush.png",
+   "imagewidth": 18,
+   "imageheight": 13,
+   "properties": [
+    {
+     "name": "object_type",
+     "type": "string",
+     "value": "d_bush"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "image": "../Sprites/d_flower.png",
+   "imagewidth": 9,
+   "imageheight": 9,
+   "properties": [
+    {
+     "name": "object_type",
+     "type": "string",
+     "value": "d_flower"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "image": "../Sprites/d_mushroom.png",
+   "imagewidth": 9,
+   "imageheight": 9,
+   "properties": [
+    {
+     "name": "object_type",
+     "type": "string",
+     "value": "d_mushroom"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "image": "../Sprites/d_tuft.png",
+   "imagewidth": 8,
+   "imageheight": 8,
+   "properties": [
+    {
+     "name": "object_type",
+     "type": "string",
+     "value": "d_tuft"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "image": "../Sprites/engineer.png",
+   "imagewidth": 16,
+   "imageheight": 24,
+   "properties": [
+    {
+     "name": "object_type",
+     "type": "string",
+     "value": "engineer"
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "image": "../Sprites/rock.png",
+   "imagewidth": 20,
+   "imageheight": 14,
+   "properties": [
+    {
+     "name": "object_type",
+     "type": "string",
+     "value": "rock"
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "image": "../Sprites/save.png",
+   "imagewidth": 18,
+   "imageheight": 28,
+   "properties": [
+    {
+     "name": "object_type",
+     "type": "string",
+     "value": "save"
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "image": "../Sprites/table.png",
+   "imagewidth": 32,
+   "imageheight": 20,
+   "properties": [
+    {
+     "name": "object_type",
+     "type": "string",
+     "value": "table"
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "image": "../Sprites/tent.png",
+   "imagewidth": 56,
+   "imageheight": 38,
+   "properties": [
+    {
+     "name": "object_type",
+     "type": "string",
+     "value": "tent"
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "image": "../Sprites/tree.png",
+   "imagewidth": 44,
+   "imageheight": 54,
+   "properties": [
+    {
+     "name": "object_type",
+     "type": "string",
+     "value": "tree"
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "image": "../Sprites/artifact.png",
+   "imagewidth": 12,
+   "imageheight": 10,
+   "properties": [
+    {
+     "name": "object_type",
+     "type": "string",
+     "value": "artifact"
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "image": "../Sprites/boulder.png",
+   "imagewidth": 48,
+   "imageheight": 50,
+   "properties": [
+    {
+     "name": "object_type",
+     "type": "string",
+     "value": "boulder"
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "image": "../Sprites/breakable.png",
+   "imagewidth": 48,
+   "imageheight": 50,
+   "properties": [
+    {
+     "name": "object_type",
+     "type": "string",
+     "value": "breakable"
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "image": "../Sprites/crystal.png",
+   "imagewidth": 12,
+   "imageheight": 10,
+   "properties": [
+    {
+     "name": "object_type",
+     "type": "string",
+     "value": "crystal"
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "image": "../Sprites/d_glow.png",
+   "imagewidth": 11,
+   "imageheight": 10,
+   "properties": [
+    {
+     "name": "object_type",
+     "type": "string",
+     "value": "d_glow"
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "image": "../Sprites/d_pebble.png",
+   "imagewidth": 10,
+   "imageheight": 6,
+   "properties": [
+    {
+     "name": "object_type",
+     "type": "string",
+     "value": "d_pebble"
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "image": "../Sprites/d_rubble.png",
+   "imagewidth": 16,
+   "imageheight": 9,
+   "properties": [
+    {
+     "name": "object_type",
+     "type": "string",
+     "value": "d_rubble"
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "image": "../Sprites/d_stalagmite.png",
+   "imagewidth": 9,
+   "imageheight": 18,
+   "properties": [
+    {
+     "name": "object_type",
+     "type": "string",
+     "value": "d_stalagmite"
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "image": "../Sprites/d_star.png",
+   "imagewidth": 9,
+   "imageheight": 9,
+   "properties": [
+    {
+     "name": "object_type",
+     "type": "string",
+     "value": "d_star"
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "image": "../Sprites/gate.png",
+   "imagewidth": 48,
+   "imageheight": 50,
+   "properties": [
+    {
+     "name": "object_type",
+     "type": "string",
+     "value": "gate"
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "image": "../Sprites/herb.png",
+   "imagewidth": 12,
+   "imageheight": 12,
+   "properties": [
+    {
+     "name": "object_type",
+     "type": "string",
+     "value": "herb"
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "image": "../Sprites/lever.png",
+   "imagewidth": 14,
+   "imageheight": 20,
+   "properties": [
+    {
+     "name": "object_type",
+     "type": "string",
+     "value": "lever"
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "image": "../Sprites/palm.png",
+   "imagewidth": 44,
+   "imageheight": 50,
+   "properties": [
+    {
+     "name": "object_type",
+     "type": "string",
+     "value": "palm"
+    }
+   ]
+  },
+  {
+   "id": 26,
+   "image": "../Sprites/pillar.png",
+   "imagewidth": 22,
+   "imageheight": 46,
+   "properties": [
+    {
+     "name": "object_type",
+     "type": "string",
+     "value": "pillar"
+    }
+   ]
+  },
+  {
+   "id": 27,
+   "image": "../Sprites/plant.png",
+   "imagewidth": 16,
+   "imageheight": 16,
+   "properties": [
+    {
+     "name": "object_type",
+     "type": "string",
+     "value": "plant"
+    }
+   ]
+  },
+  {
+   "id": 28,
+   "image": "../Sprites/shell.png",
+   "imagewidth": 10,
+   "imageheight": 7,
+   "properties": [
+    {
+     "name": "object_type",
+     "type": "string",
+     "value": "shell"
+    }
+   ]
+  },
+  {
+   "id": 29,
+   "image": "../Sprites/stele.png",
+   "imagewidth": 16,
+   "imageheight": 24,
+   "properties": [
+    {
+     "name": "object_type",
+     "type": "string",
+     "value": "stele"
+    }
+   ]
+  }
+ ]
+}

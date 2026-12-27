@@ -4,46 +4,6 @@ using static Raylib_cs.Raylib;
 
 namespace Arquipelago;
 
-static partial class Areas
-{
-    static void Extras(Area a, Game game)
-    {
-        // Ervas voltam a crescer sempre que você entra na área
-        (int X, int Y)[] herbs = a.Id switch
-        {
-            "CV02" => [(200, 300), (620, 480)],
-            "CV03" => [(360, 420), (560, 240), (820, 600)],
-            "CV04" => [(200, 560), (800, 140), (620, 620)],
-            _ => []
-        };
-        foreach (var (x, y) in herbs) a.Add("herb", x, y).PickupId = "erva";
-
-        (string Area, int X, int Y)[] chests =
-            [("CV02", 40, 530), ("CV03", 850, 720), ("CV04", 60, 720), ("CV05", 700, 600), ("CV07", 730, 130)];
-        foreach (var c in chests.Where(c => c.Area == a.Id))
-        {
-            var id = "tesouro:" + c.Area;
-            if (game.Flags.Contains(id)) continue;
-            Prop chest = null!;
-            chest = a.Add("chest", c.X, c.Y, action: () => { chest.Visible = false; game.OpenTreasure(id); });
-            a.Add("tree", c.X - 14, c.Y + 14); // esconde parte do baú
-        }
-
-        (int X, int Y)? stele = a.Id switch { "CV03" => (650, 500), "CV05" => (200, 560), "CV07" => (400, 310), _ => null };
-        if (stele is { } s)
-            a.Add("stele", s.X, s.Y, 12, 8, () =>
-            {
-                game.Flags.Add("inscr:" + a.Id);
-                game.Say(a.Id switch
-                {
-                    "CV03" => "Inscrição: \"Viemos pelo mar, seguindo a fumaça da montanha.\"",
-                    "CV05" => "Inscrição: \"Erguemos um guardião para vigiar o caminho.\"",
-                    _ => "Inscrição: \"Quando a terra tremeu, partimos em busca de outra praia.\""
-                });
-            });
-    }
-}
-
 partial class Game
 {
     public Dictionary<string, int> Items = new();

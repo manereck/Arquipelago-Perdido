@@ -29,7 +29,7 @@ partial class Game
         message = null;
         mapOpen = vista = listOpen = false;
         faint = shake = 0;
-        Travel("CV01", new(320, 340));
+        Travel("CV01", MapLoader.Spawn("CV01", "start"));
         Open(Screen.Play);
     }
 

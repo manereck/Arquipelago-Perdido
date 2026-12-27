@@ -4,32 +4,6 @@ using static Raylib_cs.Raylib;
 
 namespace Arquipelago;
 
-static partial class Areas
-{
-    // Enfeites sem colisão, sempre nos mesmos lugares em cada área
-    static void Decorate(Area a)
-    {
-        string[] kinds = a.Id switch
-        {
-            "CV02" => ["d_star", "d_pebble", "d_tuft"],
-            "CV05" => ["d_rubble", "d_tuft", "d_pebble", "d_bush"],
-            "CV06" => ["d_stalagmite", "d_glow", "d_pebble", "d_rubble"],
-            _ => ["d_tuft", "d_bush", "d_mushroom", "d_flower", "d_tuft"]
-        };
-        var random = new Random(a.Id[^1] * 977);
-        var taken = a.Props.Select(p => p.Pos).ToList();
-        for (var i = 0; i < 700; i++)
-        {
-            var at = new Vector2(random.Next(24, (int)a.Size.X - 24), random.Next(40, (int)a.Size.Y - 16));
-            var ground = a.Ground.Last(g => Raylib.CheckCollisionPointRec(at, g.Rect)).Color;
-            if (ground is "2e86c1" or "d7b377" or "8d6e63") continue;
-            if (taken.Any(p => Vector2.Distance(p, at) < 30)) continue;
-            taken.Add(at);
-            a.Add(kinds[random.Next(kinds.Length)], at.X, at.Y);
-        }
-    }
-}
-
 partial class Game
 {
     readonly Queue<string> pages = new();
@@ -141,8 +115,7 @@ partial class Game
         bool Land(int i, int j)
         {
             var p = new Vector2(i * 16 + 8, j * 16 + 8);
-            return p.X > 0 && p.Y > 0 && p.X < area.Size.X && p.Y < area.Size.Y
-                && area.Ground.Last(g => CheckCollisionPointRec(p, g.Rect)).Color != "2e86c1";
+            return p.X > 0 && p.Y > 0 && p.X < area.Size.X && p.Y < area.Size.Y && !area.Map.IsWater(i, j);
         }
         var w = (int)(MathF.Sin((float)GetTime() * 3 + x + y) * 1.5f) + 2;
         var foam = new Color(230, 245, 255, 210);

@@ -34,6 +34,7 @@ while (!WindowShouldClose() && !game.Quit)
 }
 
 Audio.Unload();
+MapLoader.Unload();
 Art.Unload();
 UnloadRenderTexture(screen);
 CloseWindow();

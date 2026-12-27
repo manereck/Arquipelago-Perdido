@@ -1,0 +1,141 @@
+{
+ "type": "tileset",
+ "version": "1.8",
+ "name": "terreno",
+ "tilewidth": 16,
+ "tileheight": 16,
+ "tilecount": 16,
+ "columns": 8,
+ "margin": 0,
+ "spacing": 0,
+ "image": "terreno.png",
+ "imagewidth": 128,
+ "imageheight": 32,
+ "tiles": [
+  {
+   "id": 0,
+   "properties": [
+    {
+     "name": "color",
+     "type": "string",
+     "value": "6ab04c"
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "properties": [
+    {
+     "name": "color",
+     "type": "string",
+     "value": "64a847"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "properties": [
+    {
+     "name": "color",
+     "type": "string",
+     "value": "6ab04c"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "properties": [
+    {
+     "name": "color",
+     "type": "string",
+     "value": "6ab04c"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "properties": [
+    {
+     "name": "color",
+     "type": "string",
+     "value": "c9a066"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "properties": [
+    {
+     "name": "color",
+     "type": "string",
+     "value": "e6cc8f"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "properties": [
+    {
+     "name": "color",
+     "type": "string",
+     "value": "2e86c1"
+    },
+    {
+     "name": "water",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "properties": [
+    {
+     "name": "color",
+     "type": "string",
+     "value": "4a8a3a"
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "properties": [
+    {
+     "name": "color",
+     "type": "string",
+     "value": "8d6e63"
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "properties": [
+    {
+     "name": "color",
+     "type": "string",
+     "value": "8a8f78"
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "properties": [
+    {
+     "name": "color",
+     "type": "string",
+     "value": "3a3440"
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "properties": [
+    {
+     "name": "color",
+     "type": "string",
+     "value": "457f36"
+    }
+   ]
+  }
+ ]
+}

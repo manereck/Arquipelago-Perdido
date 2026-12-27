@@ -23,13 +23,16 @@ class Enemy
     public Vector2 Dir;
 }
 
-record Exit(Rectangle Rect, string Dest, Vector2 Arrival);
+record Exit(Rectangle Rect, string Dest, string Spawn);
 
 class Area
 {
     public required string Id;
+    public required TileMap Map;
+    public int PuzzleStep;
+    // Objetos que só aparecem depois de uma flag (ex.: relíquia do chefe)
+    public List<(string Flag, Prop Prop)> Pending = new();
     public Vector2 Size;
-    public List<(Rectangle Rect, string Color)> Ground = new();
     public List<Rectangle> Walls = new();
     public List<Prop> Props = new();
     public List<Exit> Exits = new();
@@ -43,10 +46,10 @@ class Area
         return prop;
     }
 
-    public void AddExit(Rectangle rect, string dest, float x, float y)
+    public void Reveal(string flag)
     {
-        Ground.Add((rect, "d7b377"));
-        Exits.Add(new Exit(rect, dest, new(x, y)));
+        Props.AddRange(Pending.Where(p => p.Flag == flag).Select(p => p.Prop));
+        Pending.RemoveAll(p => p.Flag == flag);
     }
 
     public bool Blocked(Rectangle r) =>

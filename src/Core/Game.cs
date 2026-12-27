@@ -72,7 +72,7 @@ partial class Game
             if (faint > 0) return;
             faint = 0;
             hp = MaxHp;
-            Travel("CV01", new(320, 340));
+            Travel("CV01", MapLoader.Spawn("CV01", "start"));
             Say("Você desmaiou e foi levado de volta ao acampamento.");
             return;
         }
@@ -132,7 +132,7 @@ partial class Game
         var exit = area.Exits.Find(e => CheckCollisionRecs(Feet(pos), e.Rect));
         if (exit != null)
         {
-            Travel(exit.Dest, exit.Arrival);
+            Travel(exit.Dest, MapLoader.Spawn(exit.Dest, exit.Spawn));
         }
     }
 
@@ -146,7 +146,7 @@ partial class Game
         if (area.Enemies.Any(c => c.Kind == "boss" && c.Hp <= 0))
         {
             Flags.Add("guardiao");
-            Areas.AddRelic(area, this);
+            area.Reveal("guardiao");
             Say("O Guardião das Profundezas caiu! Algo brilha na câmara.");
         }
         foreach (var c in area.Enemies.Where(c => c.Hp <= 0)) {
@@ -223,14 +223,15 @@ partial class Game
         var time = GetTime();
 
         BeginMode2D(new Camera2D(new(240, 135), view, 0, 1));
-        for (var x = Math.Max(0, (int)(view.X - 240) / 16); x <= (view.X + 240) / 16 && x * 16 < area.Size.X; x++)
-            for (var y = Math.Max(0, (int)(view.Y - 135) / 16); y <= (view.Y + 135) / 16 && y * 16 < area.Size.Y; y++)
-            {
-                var center = new Vector2(x * 16 + 8, y * 16 + 8);
-                var tile = area.Ground.Last(g => CheckCollisionPointRec(center, g.Rect));
-                Art.Tile(tile.Color, x, y, time);
-                if (tile.Color == "2e86c1") DrawFoam(x, y);
-            }
+        MapRenderer.Draw(area.Map, view, above: false);
+        for (var x = Math.Max(0, (int)(view.X - 240) / 16); x <= (view.X + 240) / 16 && x < area.Map.Width; x++)
+            for (var y = Math.Max(0, (int)(view.Y - 135) / 16); y <= (view.Y + 135) / 16 && y < area.Map.Height; y++)
+                if (area.Map.IsWater(x, y))
+                {
+                    var wave = (int)(MathF.Sin((float)time * 2 + x * 0.8f + y) * 3);
+                    DrawRectangle(x * 16 + 4 + wave, y * 16 + 4 + (x * 5 + y * 3) % 8, 7, 1, Art.Hex("7fc4ea"));
+                    DrawFoam(x, y);
+                }
 
         DrawTelegraphs();
         var items = area.Props.Where(p => p.Visible).Select(p => (p.Kind, p.Pos))
@@ -238,6 +239,7 @@ partial class Game
             .Append((Kind: "player", Pos: pos)).OrderBy(i => i.Pos.Y);
         DrawCorpses();
         foreach (var (kind, at) in items) DrawActor(kind, at);
+        MapRenderer.Draw(area.Map, view, above: true);
         if (attack > 0.15f)
         {
             var angle = MathF.Atan2(facing.Y, facing.X) * 180 / MathF.PI;

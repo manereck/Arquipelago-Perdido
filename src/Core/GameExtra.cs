@@ -49,7 +49,7 @@ partial class Game
     {
         var s = Math.Min(box.Width / area.Size.X, box.Height / area.Size.Y);
         Rectangle Fit(Rectangle r) => new(box.X + r.X * s, box.Y + r.Y * s, r.Width * s, r.Height * s);
-        foreach (var (rect, color) in area.Ground) DrawRectangleRec(Fit(rect), Art.Hex(color));
+        MapRenderer.DrawMini(area.Map, box, s);
         foreach (var w in area.Walls) DrawRectangleRec(Fit(w), Color.DarkGray);
         void Dot(Vector2 p, Color c) => DrawRectangle((int)(box.X + p.X * s) - 1, (int)(box.Y + p.Y * s) - 1, 3, 3, c);
         foreach (var p in area.Props)
