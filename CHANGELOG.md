@@ -1,5 +1,24 @@
 # Changelog — Arquipélago Perdido
 
+## [Documentação 1.4] — 2026-12-27
+
+### Aprovado
+- Direção visual: combinação de pixel art clássico com estilização de formas e cores.
+- Contornos seletivos, usados conforme a necessidade de leitura.
+- Paleta vibrante, mas equilibrada.
+- Iluminação e sombras simples, com poucos tons.
+- Acampamento CV01 definido como cena-piloto para aplicar e validar o padrão visual.
+
+### Atualizado
+- `docs/ART_GUIDE.md` atualizado para a versão 0.2 com as decisões visuais aprovadas e critérios práticos.
+- `docs/ARCHITECTURE.md` atualizado para a versão 1.4 para manter as decisões artísticas consistentes.
+- README atualizado para apontar para a arquitetura 1.4 e o guia visual.
+
+### Estado
+- **Direção visual:** aprovada.
+- **Paleta definitiva e aplicação nos recursos:** ainda pendentes.
+- **Código e arte do jogo:** nenhuma alteração.
+
 Este arquivo registra alterações relevantes do projeto. Ele complementa o `docs/ARCHITECTURE.md`, que contém as diretrizes e decisões arquiteturais.
 
 Use as categorias `Planejado`, `Implementado` e `Testado` com precisão. Uma alteração só deve ser marcada como testada após execução e validação pelo responsável pelo projeto.

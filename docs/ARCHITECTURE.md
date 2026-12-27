@@ -1,7 +1,7 @@
 # Arquipélago Perdido — Architecture Guide
 
 **Documento:** `ARCHITECTURE.md`  
-**Versão do documento:** `1.3`
+**Versão do documento:** `1.4`
 **Estado:** Diretriz de arquitetura em evolução  
 **Base de referência:** V10 reorganizada, integração dos sete mapas da Costa Verde com Tiled e validação funcional informada pelo responsável em 27/12/2026
 
@@ -98,7 +98,7 @@ A lista acima registra o que foi identificado nos arquivos recebidos e o que foi
 | Orientação do mapa | Orthogonal / top-down |
 | Tile base | 16 × 16 pixels |
 | Dimensão dos objetos | Variável; não precisa ser múltipla de 16 |
-| Direção visual | Pixel art simples |
+| Direção visual | Pixel art clássico + estilizado; contornos seletivos, cores vibrantes equilibradas e sombras simples |
 | Estratégia de migração | Reorganização completa da estrutura antes de continuar a expansão de conteúdo |
 | Preservação | Manter os sistemas já aprovados e migrá-los com validação |
 
@@ -376,18 +376,19 @@ A implementação deve respeitar o formato JSON efetivamente exportado pela vers
 
 ### Estilo aprovado
 
-Pixel art simples.
+Mistura de pixel art clássico com pixel art estilizado: leitura simples e acolhedora, combinada com formas definidas, silhuetas marcantes e cores expressivas.
 
-Diretrizes:
+Diretrizes aprovadas:
 
+- Contornos seletivos, usados quando ajudam a separar formas e melhorar a leitura.
+- Cores vibrantes, mas equilibradas.
+- Iluminação e sombras simples, com poucos tons.
 - Silhuetas claras e reconhecíveis.
-- Paletas controladas e coerentes.
-- Detalhes visuais econômicos.
-- Animações curtas e legíveis.
+- Detalhes controlados, evitando ruído visual excessivo.
 - Boa distinção entre terreno, objetos, personagens, inimigos e elementos interativos.
 - Consistência de escala entre sprites e cenário.
 
-Cada ilha poderá ter sua própria paleta e identidade ambiental, mantendo a mesma linguagem visual geral.
+Cada ilha poderá ter sua própria paleta e identidade ambiental, mantendo a mesma linguagem visual geral. As regras e o processo de aplicação estão detalhados em `docs/ART_GUIDE.md`.
 
 ### Estado visual atual e próxima etapa
 
@@ -539,8 +540,9 @@ Essas decisões serão tomadas quando houver um caso concreto para avaliar.
 | 27/12/2026 | Registrar a integração dos sete setores da Costa Verde como etapa `v0.11.0` | Implementada e validada pelo responsável |
 | 27/12/2026 | Manter o padrão visual detalhado em `ART_GUIDE.md`, sem definir paleta e acabamento antes da avaliação dos recursos atuais | Diretriz aprovada; detalhes pendentes |
 | 27/12/2026 | Utilizar tiles de terreno de 16 × 16 pixels e sprites de tamanhos variados | Aprovada |
-| 27/12/2026 | Adotar pixel art simples | Aprovada |
+| 27/12/2026 | Adotar pixel art clássico combinado com estilização, contornos seletivos, cores vibrantes equilibradas e sombras simples | Aprovada |
 | 27/12/2026 | Reorganizar a estrutura completa antes de expandir conteúdo | Aprovada |
+| 27/12/2026 | Usar o Acampamento CV01 como cena-piloto para validar a aplicação do padrão visual aprovado | Próxima etapa |
 | 27/12/2026 | Preservar os sistemas já testados e aprovados | Aprovada |
 | 27/12/2026 | Adotar `MAJOR.MINOR.PATCH` para o jogo, versão independente para documentos e Git com tags para marcos estáveis | Aprovada |
 | 27/12/2026 | Registrar que a reorganização V10 foi testada pelo responsável | Teste informado pelo responsável; detalhes de validação não especificados neste documento |

@@ -8,8 +8,9 @@ Projeto de RPG de ação e exploração 2D top-down, desenvolvido em C# com .NET
 - Sete mapas da Costa Verde editados no Tiled e carregados pelo jogo.
 - Mapas armazenados como arquivos JSON do Tiled (`.tmj`), com tiles de terreno de 16 × 16 pixels.
 - Integração dos mapas registrada na tag `v0.11.0`; execução dos sete setores validada pelo responsável pelo projeto.
-- Diretrizes técnicas em [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) (versão 1.3).
+- Diretrizes técnicas em [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) (versão 1.4).
 - Orientações de edição dos mapas em [`docs/MAP_GUIDE.md`](docs/MAP_GUIDE.md).
+- Padrão visual em definição e direção aprovada em [`docs/ART_GUIDE.md`](docs/ART_GUIDE.md).
 - Histórico de alterações em [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Estrutura principal
