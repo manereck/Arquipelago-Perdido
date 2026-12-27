@@ -31,7 +31,7 @@ Propriedades usadas pelo projeto incluem `solid_w`, `solid_h`, `interaction_id`,
 
 ## Tipos de interação
 
-Os tipos atualmente documentados incluem: `message`, `research_table`, `bench`, `chest`, `save`, `archaeologist`, `engineer`, `vista`, `collect`, `treasure`, `stele`, `breakable`, `cave`, `lever`, `east_gate` e `cherry`.
+Os tipos atualmente documentados incluem: `message`, `research_table`, `bench`, `chest`, `save`, `archaeologist`, `engineer`, `vista`, `collect`, `treasure`, `stele`, `breakable`, `cave`, `lever`, `east_gate`, `cherry` e `cat`.
 
 ## Recursos visuais
 

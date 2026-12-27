@@ -218,6 +218,7 @@ static class Art
         save.Ball(4, 25, 3, "78909c");
         Tex["save"] = save.Done();
 
+        Extra();
         LoadSprites();
     }
 
@@ -233,6 +234,48 @@ static class Art
             if (texture.Id == 0) throw new InvalidDataException($"Sprite inválido: {name}.png");
             Tex[name] = texture;
         }
+    }
+
+    public static void Icon(string kind, int x, int y, int size, Color? tint = null)
+    {
+        var t = Tex[kind];
+        var s = size / (float)Math.Max(t.Width, t.Height);
+        DrawTexturePro(t, new(0, 0, t.Width, t.Height), new(x + (size - t.Width * s) / 2, y + (size - t.Height * s) / 2, t.Width * s, t.Height * s), Vector2.Zero, 0, tint ?? Color.White);
+    }
+
+    static void Extra()
+    {
+        FromText("cat", new[] { ".k...k........", ".kk.kk........", ".kkkkk.....kk.", ".kykyk......k.", ".kkpkk......k.", "..kkkkkkkkk.k.", "...kkkkkkkkkk.", "...kkkkkkkkk..", "...k.k...k.k.." });
+        FromText("heart", new[] { ".kk...kk.", "kRRk.kRRk", "kRwRkRRRk", "kRRRRRRRk", ".kRRRRRk.", "..kRRRk..", "...kRk...", "....k...." });
+        FromText("dragon", new[] {
+            "..k......................k..", ".kRk....................kRk.", ".kRRk......kk..kk......kRRk.", "kRrRRk....kyRkkRyk....kRRrRk",
+            "kRrrRRkk..kRRRRRRk..kkRRrrRk", "kRrrrRRRkkkRkRRkRkkkRRRrrrRk", "kRkrrkRRRRkRRRRRRkRRRRkrrkRk", "kk.kk.kkkRRkRooRkRRkkk.kk.kk",
+            ".........kRRyyyyRRk.........", "........kRRyyyyyyRRk........", "........kRRyyyyyyRRk.kk.....", ".........kRRRRRRRRk.kRk.....",
+            "..........kRk..kRRkkRk......", ".........kkkk..kkkkkk......." });
+        FromText("cherry", new[] { ".....nn...", "....n..n..", "...n....n.", ".kkn...kkk.", "kRwRk.kRwRk", "kRRRk.kRRRk", ".kkk...kkk." });
+        foreach (var (name, liquid) in new[] { ("potion", "43a047"), ("cpotion", "e91e63") })
+        {
+            var p = new Canvas(12, 14);
+            p.Box(4, 0, 4, 2, "8d6e63"); p.Box(5, 2, 2, 3, "cfd8dc"); p.Ball(6, 9, 4, "cfd8dc"); p.Ball(6, 9, 3, liquid); p.Dot(4, 8, "ffffff");
+            Tex[name] = p.Done();
+        }
+        foreach (var (name, metal) in new[] { ("pick", "90a4ae"), ("pick2", "ffab40") })
+        {
+            var p = new Canvas(14, 14);
+            for (var i = 0; i < 11; i++) p.Box(2 + i, 11 - i, 2, 2, "8d6e63");
+            p.Box(5, 1, 7, 3, metal); p.Box(10, 3, 3, 7, metal);
+            Tex[name] = p.Done();
+        }
+        var b = new Canvas(14, 14); b.Box(3, 1, 5, 9, "a1662f"); b.Box(3, 8, 10, 4, "8a5a2b"); b.Box(3, 12, 10, 2, "3e2723"); Tex["boot"] = b.Done();
+        var m = new Canvas(14, 12); m.Box(1, 1, 12, 10, "f3e0b0"); m.Box(0, 0, 2, 12, "a1783f"); m.Box(12, 0, 2, 12, "a1783f"); m.Box(4, 4, 6, 1, "c0392b"); m.Box(5, 7, 5, 1, "2e86c1"); Tex["scroll"] = m.Done();
+        var s = new Canvas(14, 14); for (var i = 0; i < 10; i++) s.Box(4 + i, 9 - i, 2, 2, "4dd0e1"); s.Box(1, 9, 5, 2, "c99700"); s.Box(3, 7, 2, 6, "c99700"); Tex["blade"] = s.Done();
+        var c = new Canvas(80, 62);
+        foreach (var (x, y, r) in new[] { (14, 46, 14), (66, 46, 14), (20, 26, 16), (60, 26, 16), (40, 17, 17) })
+            c.Shaded(x, y, r, "37474f", "546e7a", "78909c");
+        c.Box(18, 30, 44, 32, "263238"); c.Ball(40, 34, 22, "263238"); c.Box(23, 34, 34, 28, "07070d"); c.Ball(40, 35, 17, "07070d");
+        foreach (var x in new[] { 15, 62 }) { c.Box(x, 36, 3, 26, "8d6e63"); c.Box(x - 1, 30, 5, 6, "ffab40"); c.Dot(x + 1, 29, "ffff8d"); }
+        c.Box(14, 24, 53, 4, "8d6e63"); c.Box(24, 6, 3, 8, "4dd0e1"); c.Box(52, 9, 3, 7, "4dd0e1");
+        Tex["cave"] = c.Done();
     }
 
     public static void Unload()

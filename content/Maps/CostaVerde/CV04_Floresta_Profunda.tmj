@@ -4613,8 +4613,8 @@
                  "y":250
                 }, 
                 {
-                 "gid":31,
-                 "height":50,
+                 "gid":51,
+                 "height":62,
                  "id":87,
                  "name":"",
                  "properties":[
@@ -4626,19 +4626,19 @@
                         {
                          "name":"solid_h",
                          "type":"float",
-                         "value":30
+                         "value":36
                         }, 
                         {
                          "name":"solid_w",
                          "type":"float",
-                         "value":56
+                         "value":72
                         }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
-                 "width":48,
-                 "x":896,
-                 "y":214
+                 "width":80,
+                 "x":880,
+                 "y":240
                 }, 
                 {
                  "gid":33,

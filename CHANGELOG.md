@@ -1,5 +1,13 @@
 # Changelog — Arquipélago Perdido
 
+## [Jogo 0.13.0] — 2026-12-27
+
+### Implementado
+- Dragões, gato do acampamento, nova interface, bônus de velocidade no dash, entrada da caverna e mapa-múndi (M).
+
+### Estado
+- Aguardando teste do responsável pelo projeto.
+
 ## [Jogo 0.12.0] — 2026-12-27
 
 ### Implementado

@@ -15,13 +15,14 @@ partial class Game
         "beast" => new(120, 70, 0.6f, 0.35f, 180, 1.2f),
         "bat" => new(90, 90, 0.4f, 0.5f, 160, 1f),
         "insect" => new(110, 0, 0, 0, 0, 0.7f),
+        "dragon" => new(190, 150, 0.8f, 0.2f, 0, 1.8f),
         _ => new(95, 36, 0.35f, 0.18f, 160, 0.8f)
     };
 
     bool TryMove(Enemy e, Vector2 step)
     {
         var next = e.Pos + step;
-        var flies = e.Kind is "bat" or "insect";
+        var flies = e.Kind is "bat" or "insect" or "dragon";
         var free = flies
             ? next.X > 8 && next.Y > 8 && next.X < area.Size.X - 8 && next.Y < area.Size.Y - 8
             : !area.Blocked(Feet(next));
@@ -47,7 +48,7 @@ partial class Game
                 var step = dir;
                 if (e.Kind == "insect") step += new Vector2(-dir.Y, dir.X) * MathF.Sin((float)GetTime() * 7 + e.Pos.X * 0.05f) * 1.2f;
                 if (e.Kind == "crab") step = new(dir.X * 1.3f, dir.Y * 0.5f);
-                if (e.Kind != "bat") TryMove(e, step * e.Speed * dt);
+                if (e.Kind != "bat" && (e.Kind != "dragon" || dist > 80)) TryMove(e, step * e.Speed * dt);
                 if (m.Windup > 0 && dist < m.Trigger && e.Timer <= 0)
                 {
                     e.Dir = dir;
@@ -55,7 +56,11 @@ partial class Game
                     Audio.Play("charge");
                 }
             }
-            else if (e.State == 1 && e.Timer <= 0) Set(e, 2, m.Time);
+            else if (e.State == 1 && e.Timer <= 0)
+            {
+                Set(e, 2, m.Time);
+                if (e.Kind == "dragon") Breathe(e);
+            }
             else if (e.State == 2)
             {
                 var hitWall = !TryMove(e, e.Dir * m.Speed * dt);
@@ -67,7 +72,7 @@ partial class Game
                 if (e.Timer <= 0) Set(e, 0, e.Kind == "boss" ? 1.6f : 0.6f);
             }
 
-            var reach = e.Kind == "boss" ? 22 : 11;
+            var reach = e.Kind == "boss" ? 22 : e.Kind == "dragon" ? 16 : 11;
             if (e.State != 3 && Vector2.Distance(e.Pos, pos) < reach && invulnerable == 0)
             {
                 hp--;
@@ -108,7 +113,7 @@ partial class Game
         {
             var m = MoveOf(e);
             var alpha = (int)(GetTime() * 10) % 2 == 0 ? 150 : 70;
-            DrawLineEx(e.Pos, e.Pos + e.Dir * m.Speed * m.Time, e.Kind == "boss" ? 30 : 10, new Color(255, 40, 40, alpha));
+            DrawLineEx(e.Pos, e.Pos + e.Dir * (e.Kind == "dragon" ? 150 : m.Speed * m.Time), e.Kind == "boss" ? 30 : 10, new Color(255, 40, 40, alpha));
             DrawCircleV(e.Pos - new Vector2(0, 8), e.Kind == "boss" ? 30 : 11, new Color(255, 60, 60, alpha));
         }
     }

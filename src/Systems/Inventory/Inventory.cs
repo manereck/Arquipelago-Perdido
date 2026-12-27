@@ -95,48 +95,6 @@ partial class Game
         return true;
     }
 
-    string Quest(string id, string name, int have, int need) =>
-        Flags.Contains(id + "_ok") ? $"{name}: concluída" :
-        Flags.Contains(id) ? $"{name}: {Math.Min(have, need)}/{need}" : $"{name}: não iniciada";
-
-    void DrawPanel()
-    {
-        if (panel == Panel.None) return;
-        DrawRectangle(50, 26, 380, 222, new Color(20, 20, 30, 245));
-        DrawRectangleLines(50, 26, 380, 222, Color.Gold);
-        List<string> lines;
-        if (panel == Panel.Bag)
-        {
-            var gear = string.Join(", ", new[] { ("picareta", "picareta"), ("botas", "botas"), ("mapa", "mapa"), ("lamina", "lâmina"), ("picareta2", "picareta de ferro"), ("amuleto", "amuleto"), ("q:couraca_ok", "couraça") }
-                .Where(g => Flags.Contains(g.Item1)).Select(g => g.Item2));
-            lines =
-            [
-                "MOCHILA",
-                $"Ervas curativas: {Get("erva")}/9     Poções: {Get("pocao")}/{PotionLimit}",
-                $"Conchas {Count("concha")}/6   Plantas {Count("planta")}/5   Cristais {Crystals}",
-                "Equipamento: " + (gear == "" ? "nenhum" : gear),
-                $"Cerejas {Get("cereja")}/9   Poção de cereja {Get("pocao_cereja")}/3   Minério {Count("minerio")}/4",
-                $"Baús escondidos: {Count("tesouro")}/5",
-                "MISSÕES",
-                Quest("q:pincas", "Pinças (caranguejos)", Get("kill_crab"), 5),
-                Quest("q:couraca", "Couraça (besouros)", Get("kill_beast"), 4),
-                Quest("q:pedras", "Pedras que falam (inscrições)", Count("inscr"), 3),
-                "C: poção (2 ervas)  V: cereja (3)  Q/R: beber  I: fechar"
-            ];
-        }
-        else lines =
-        [
-            "BAÚ DO ACAMPAMENTO", "",
-            $"Com você: {Get("erva")} ervas, {Get("pocao")} poções",
-            $"No baú: {Get("bau_erva")} ervas, {Get("bau_pocao")} poções", "",
-            "1: guardar erva     2: pegar erva",
-            "3: guardar poção    4: pegar poção", "", "E: fechar"
-        ];
-        lines.Add(note);
-        for (var i = 0; i < lines.Count; i++)
-            DrawText(lines[i], 64, 34 + i * 16, 10, i == 0 || lines[i] == "MISSÕES" ? Color.Gold : Color.White);
-    }
-
     public void Engineer()
     {
         if (!Flags.Contains("picareta"))
