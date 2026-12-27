@@ -2549,7 +2549,35 @@
          "draworder":"topdown",
          "id":9,
          "name":"Enemies",
-         "objects":[],
+         "objects":[
+                {
+                 "height":0,
+                 "id":184,
+                 "name":"dragon",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"enemy_type",
+                         "type":"string",
+                         "value":"dragon"
+                        }, 
+                        {
+                         "name":"hp",
+                         "type":"float",
+                         "value":10
+                        }, 
+                        {
+                         "name":"speed",
+                         "type":"float",
+                         "value":45
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":520,
+                 "y":320
+                }],
          "opacity":1,
          "type":"objectgroup",
          "visible":true,
@@ -2557,7 +2585,7 @@
          "y":0
         }],
  "nextlayerid":10,
- "nextobjectid":184,
+ "nextobjectid":185,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.8.2",

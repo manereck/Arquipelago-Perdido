@@ -3,8 +3,8 @@
  "version": "1.8",
  "name": "objetos",
  "tilewidth": 88,
- "tileheight": 58,
- "tilecount": 33,
+ "tileheight": 62,
+ "tilecount": 35,
  "columns": 0,
  "margin": 0,
  "spacing": 0,
@@ -440,6 +440,32 @@
      "name": "object_type",
      "type": "string",
      "value": "ore"
+    }
+   ]
+  },
+  {
+   "id": 33,
+   "image": "../Sprites/cat.png",
+   "imagewidth": 14,
+   "imageheight": 9,
+   "properties": [
+    {
+     "name": "object_type",
+     "type": "string",
+     "value": "cat"
+    }
+   ]
+  },
+  {
+   "id": 34,
+   "image": "../Sprites/cave.png",
+   "imagewidth": 80,
+   "imageheight": 62,
+   "properties": [
+    {
+     "name": "object_type",
+     "type": "string",
+     "value": "cave"
     }
    ]
   }

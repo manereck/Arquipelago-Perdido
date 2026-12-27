@@ -24,6 +24,7 @@ partial class Game
         fade = 1;
         sparks.Clear();
         corpses.Clear();
+        fireballs.Clear();
         Write();
     }
 
@@ -80,15 +81,8 @@ partial class Game
             DrawRectangle(140, 36, 200, 6, Color.DarkGray);
             DrawRectangle(140, 36, boss.Hp * 10, 6, Color.Red);
         }
-        if (Flags.Contains("mapa")) DrawMap(new(408, 22, 68, 56));
-        if (mapOpen)
-        {
-            DrawRectangle(0, 0, 480, 270, new Color(10, 10, 20, 220));
-            DrawMap(new(110, 30, 260, 210));
-            DrawText(Names[area.Id] + " (M fecha)", 110, 14, 10, Color.White);
-            DrawText("Acampamento > Praia > Floresta Baixa > Floresta Profunda", 90, 246, 10, Color.Gold);
-            DrawText("Da Profunda: Ruínas (N), Caverna (L), Mirante (O)", 110, 258, 10, Color.Gold);
-        }
+        if (Flags.Contains("mapa")) { Frame(403, 24, 73, 61); DrawMap(new(406, 27, 68, 56)); }
+        if (mapOpen) DrawWorldMap();
         if (vista)
         {
             DrawRectangle(0, 0, 480, 200, new Color(120, 190, 235, 255));

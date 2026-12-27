@@ -17,6 +17,7 @@ static class Interactions
             "engineer" => game.Engineer,
             "vista" => game.ShowVista,
             "east_gate" => game.OpenEast,
+            "cat" => game.PetCat,
             "cherry" => () =>
             {
                 if (!game.PickCherries()) return;

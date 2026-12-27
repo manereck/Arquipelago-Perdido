@@ -2307,6 +2307,24 @@
                  "width":16,
                  "x":372,
                  "y":340
+                }, 
+                {
+                 "gid":50,
+                 "height":9,
+                 "id":161,
+                 "name":"",
+                 "properties":[
+                        {
+                         "name":"interaction_id",
+                         "type":"string",
+                         "value":"cat"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":14,
+                 "x":183,
+                 "y":352
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -2384,7 +2402,7 @@
          "y":0
         }],
  "nextlayerid":9,
- "nextobjectid":161,
+ "nextobjectid":162,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.8.2",

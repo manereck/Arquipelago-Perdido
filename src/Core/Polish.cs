@@ -54,16 +54,6 @@ partial class Game
         return next.Text ?? "Costa Verde concluída!";
     }
 
-    void DrawList()
-    {
-        if (!listOpen) return;
-        var steps = Steps();
-        DrawRectangle(90, 40, 300, 225, new Color(20, 20, 30, 240));
-        DrawText("Objetivos (Tab fecha)", 104, 50, 10, Color.Gold);
-        for (var i = 0; i < steps.Length; i++)
-            DrawText((steps[i].Done ? "[x] " : "[  ] ") + steps[i].Text, 104, 70 + i * 17, 10, steps[i].Done ? Color.Green : Color.White);
-    }
-
     void DrawSword()
     {
         var swing = attack > 0 ? (1 - attack / 0.3f) * 160 - 80 : 35;
@@ -91,6 +81,12 @@ partial class Game
                 break;
             case "bat" or "insect":
                 Art.Draw(kind, at - new Vector2(0, 5 + MathF.Sin(t * 4) * 3), sx: 1 - Math.Abs(wave) * 0.35f);
+                break;
+            case "dragon":
+                Art.Draw(kind, at - new Vector2(0, 8 + wave * 2), at.X > pos.X, sx: 1 - Math.Abs(wave) * 0.12f);
+                break;
+            case "cat":
+                Art.Draw(kind, at, catLeft, sy: 1 + MathF.Sin(t * 3) * 0.04f);
                 break;
             case "crab" or "beast":
                 Art.Draw(kind, at + new Vector2(wave, 0), sy: 1 + wave * 0.1f);

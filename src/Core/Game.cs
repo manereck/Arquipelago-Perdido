@@ -55,7 +55,7 @@ partial class Game
         if (IsKeyPressed(KeyboardKey.K)) Save();
         if (IsKeyPressed(KeyboardKey.L)) Load();
         fade = Math.Max(0, fade - dt * 4);
-        if (Flags.Contains("mapa") && IsKeyPressed(KeyboardKey.M)) mapOpen = !mapOpen;
+        if (IsKeyPressed(KeyboardKey.M)) mapOpen = !mapOpen;
         if (mapOpen) return;
         if (IsKeyPressed(KeyboardKey.Tab)) listOpen = !listOpen;
         if (listOpen) return;
@@ -85,7 +85,7 @@ partial class Game
         dash = Math.Max(0, dash - dt);
         boost = Math.Max(0, boost - dt);
         dashWait = Math.Max(0, dashWait - dt);
-        if (IsKeyPressed(KeyboardKey.LeftShift) && dashWait == 0) { dash = 0.15f; dashWait = 0.6f; Audio.Play("dash"); }
+        if (IsKeyPressed(KeyboardKey.LeftShift) && dashWait == 0) { dash = 0.15f; dashWait = 0.6f; rush = 2; Audio.Play("dash"); }
         for (var i = sparks.Count - 1; i >= 0; i--)
         {
             var s = sparks[i];
@@ -103,7 +103,7 @@ partial class Game
         if (dir != Vector2.Zero && (int)((walk + dt) / 0.3f) != (int)(walk / 0.3f)) Audio.Play("step");
         walk = dir == Vector2.Zero ? 0 : walk + dt;
         if (dir != Vector2.Zero) facing = Vector2.Normalize(dir);
-        var wanted = dir == Vector2.Zero ? Vector2.Zero : facing * (Flags.Contains("botas") ? 115 : 85) * (boost > 0 ? 1.3f : 1);
+        var wanted = dir == Vector2.Zero ? Vector2.Zero : facing * (Flags.Contains("botas") ? 115 : 85) * (boost > 0 ? 1.3f : 1) * (rush > 0 ? 1.3f : 1);
         velocity = Vector2.Lerp(velocity, wanted, 1 - MathF.Exp(-20 * dt));
         var move = (dash > 0 ? facing * 250 : velocity) * dt;
         if (!area.Blocked(Feet(pos + new Vector2(move.X, 0)))) pos.X += move.X;
@@ -123,6 +123,7 @@ partial class Game
                 Audio.Play("pickup");
             }
 
+        UpdateExtras(dt);
         UpdateEnemies(dt);
         if (hp <= 0)
         {
@@ -142,7 +143,7 @@ partial class Game
         attack = 0.3f;
         Audio.Play("attack");
         foreach (var e in area.Enemies)
-            if (Vector2.Distance(e.Pos, pos + facing * 14) < (e.Kind == "boss" ? 28 : 16) + (Flags.Contains("lamina") ? 8 : 0))
+            if (Vector2.Distance(e.Pos, pos + facing * 14) < (e.Kind == "boss" ? 28 : e.Kind == "dragon" ? 22 : 16) + (Flags.Contains("lamina") ? 8 : 0))
                 Hit(e);
         if (area.Enemies.Any(c => c.Kind == "boss" && c.Hp <= 0))
         {
@@ -198,7 +199,8 @@ partial class Game
             if (data?.Area == null || data.Flags == null) { Say("Salvamento inválido."); return; }
             Flags = data.Flags.ToHashSet();
             Items = data.Items ?? new();
-            boost = 0;
+            boost = rush = 0;
+            fireballs.Clear();
             panel = Panel.None;
             sparks.Clear();
             pos = new(data.X, data.Y);
@@ -254,23 +256,13 @@ partial class Game
             if (c.Flash > 0) DrawCircleV(c.Pos - new Vector2(0, 6), 8, new Color(255, 255, 255, 150));
         foreach (var s in sparks) DrawRectangle((int)s.P.X, (int)s.P.Y, 2, 2, s.C);
         DrawStuns();
+        DrawFire();
         DrawPetals();
         EndMode2D();
         DrawDarkness(view);
 
-        DrawRectangle(4, 4, MaxHp * 11 + 7, 16, new Color(20, 20, 30, 190));
-        DrawText($"Poções {Get("pocao")} (Q)   Cereja {Get("pocao_cereja")} (R)   Mochila (I)", 8, 23, 10, Color.White);
-        for (var i = 0; i < MaxHp; i++)
-        {
-            var c = i < hp ? Color.Red : Color.DarkGray;
-            var hx = 9 + i * 11;
-            DrawRectangle(hx, 8, 3, 3, c); DrawRectangle(hx + 4, 8, 3, 3, c);
-            DrawRectangle(hx, 10, 7, 3, c); DrawRectangle(hx + 2, 13, 3, 2, c);
-        }
-        DrawText(Names[area.Id], Math.Min(190, 290 - MeasureText(Names[area.Id], 10)), 6, 10, Color.White);
-        DrawText($"Conchas {Count("concha")}  Plantas {Count("planta")}  Cristais {Crystals}", 300, 6, 10, Color.White);
+        DrawHud();
         DrawOverlay();
-        if (message == null) DrawText("Objetivo: " + Objective() + "  (Tab)", 8, 256, 10, Color.Gold);
         if (message != null) DrawBox(message);
         DrawPanel();
         DrawHurt();
@@ -280,8 +272,7 @@ partial class Game
 
     static void DrawBox(string text)
     {
-        DrawRectangle(40, 205, 400, 58, new Color(20, 20, 30, 235));
-        DrawRectangleLines(40, 205, 400, 58, Color.Gold);
+        Frame(40, 205, 400, 58);
         string line = "";
         var y = 213;
         foreach (var word in text.Split(' '))
