@@ -16,6 +16,13 @@ static class Interactions
             "archaeologist" => game.Talk,
             "engineer" => game.Engineer,
             "vista" => game.ShowVista,
+            "east_gate" => game.OpenEast,
+            "cherry" => () =>
+            {
+                if (!game.PickCherries()) return;
+                prop.Kind = "sakura";
+                prop.Action = null;
+            },
             "collect" => () =>
             {
                 game.Flags.Add(flag);

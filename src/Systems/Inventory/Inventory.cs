@@ -71,6 +71,7 @@ partial class Game
         if (panel == Panel.None)
         {
             if (IsKeyPressed(KeyboardKey.Q)) Drink();
+            if (IsKeyPressed(KeyboardKey.R)) DrinkCherry();
             if (!IsKeyPressed(KeyboardKey.I)) return false;
             panel = Panel.Bag;
             note = "";
@@ -80,6 +81,8 @@ partial class Game
         else if (panel == Panel.Bag)
         {
             if (IsKeyPressed(KeyboardKey.C)) Craft();
+            if (IsKeyPressed(KeyboardKey.V)) CraftCherry();
+            if (IsKeyPressed(KeyboardKey.R)) DrinkCherry();
             if (IsKeyPressed(KeyboardKey.Q)) Drink();
         }
         else
@@ -104,7 +107,7 @@ partial class Game
         List<string> lines;
         if (panel == Panel.Bag)
         {
-            var gear = string.Join(", ", new[] { ("picareta", "picareta"), ("botas", "botas"), ("mapa", "mapa"), ("lamina", "lâmina"), ("amuleto", "amuleto"), ("q:couraca_ok", "couraça") }
+            var gear = string.Join(", ", new[] { ("picareta", "picareta"), ("botas", "botas"), ("mapa", "mapa"), ("lamina", "lâmina"), ("picareta2", "picareta de ferro"), ("amuleto", "amuleto"), ("q:couraca_ok", "couraça") }
                 .Where(g => Flags.Contains(g.Item1)).Select(g => g.Item2));
             lines =
             [
@@ -112,12 +115,13 @@ partial class Game
                 $"Ervas curativas: {Get("erva")}/9     Poções: {Get("pocao")}/{PotionLimit}",
                 $"Conchas {Count("concha")}/6   Plantas {Count("planta")}/5   Cristais {Crystals}",
                 "Equipamento: " + (gear == "" ? "nenhum" : gear),
+                $"Cerejas {Get("cereja")}/9   Poção de cereja {Get("pocao_cereja")}/3   Minério {Count("minerio")}/4",
                 $"Baús escondidos: {Count("tesouro")}/5",
-                "", "MISSÕES",
+                "MISSÕES",
                 Quest("q:pincas", "Pinças (caranguejos)", Get("kill_crab"), 5),
                 Quest("q:couraca", "Couraça (besouros)", Get("kill_beast"), 4),
                 Quest("q:pedras", "Pedras que falam (inscrições)", Count("inscr"), 3),
-                "", "C: criar poção (2 ervas)   Q: beber   I: fechar"
+                "C: poção (2 ervas)  V: cereja (3)  Q/R: beber  I: fechar"
             ];
         }
         else lines =

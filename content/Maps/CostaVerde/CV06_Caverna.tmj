@@ -2807,6 +2807,78 @@
                  "width":12,
                  "x":378,
                  "y":130
+                }, 
+                {
+                 "gid":49,
+                 "height":12,
+                 "id":232,
+                 "name":"",
+                 "properties":[
+                        {
+                         "name":"pickup_id",
+                         "type":"string",
+                         "value":"minerio:0"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":14,
+                 "x":193,
+                 "y":560
+                }, 
+                {
+                 "gid":49,
+                 "height":12,
+                 "id":233,
+                 "name":"",
+                 "properties":[
+                        {
+                         "name":"pickup_id",
+                         "type":"string",
+                         "value":"minerio:1"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":14,
+                 "x":553,
+                 "y":360
+                }, 
+                {
+                 "gid":49,
+                 "height":12,
+                 "id":234,
+                 "name":"",
+                 "properties":[
+                        {
+                         "name":"pickup_id",
+                         "type":"string",
+                         "value":"minerio:2"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":14,
+                 "x":113,
+                 "y":200
+                }, 
+                {
+                 "gid":49,
+                 "height":12,
+                 "id":235,
+                 "name":"",
+                 "properties":[
+                        {
+                         "name":"pickup_id",
+                         "type":"string",
+                         "value":"minerio:3"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":14,
+                 "x":633,
+                 "y":200
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -3056,7 +3128,7 @@
          "y":0
         }],
  "nextlayerid":10,
- "nextobjectid":232,
+ "nextobjectid":236,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.8.2",

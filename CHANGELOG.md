@@ -1,5 +1,15 @@
 # Changelog — Arquipélago Perdido
 
+## [Jogo 0.12.0] — 2026-12-27
+
+### Implementado
+- Sprites carregados dos PNGs de `content/Sprites`.
+- Bosque das Cerejeiras (CV08), cerejas e poção de cereja.
+- Picareta de Ferro, minério na caverna e abertura do caminho leste da praia.
+
+### Estado
+- Aguardando teste do responsável pelo projeto.
+
 ## [Documentação 1.4] — 2026-12-27
 
 ### Aprovado

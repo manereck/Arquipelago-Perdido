@@ -4,7 +4,7 @@
  "name": "objetos",
  "tilewidth": 88,
  "tileheight": 58,
- "tilecount": 30,
+ "tilecount": 33,
  "columns": 0,
  "margin": 0,
  "spacing": 0,
@@ -401,6 +401,45 @@
      "name": "object_type",
      "type": "string",
      "value": "stele"
+    }
+   ]
+  },
+  {
+   "id": 30,
+   "image": "../Sprites/sakura.png",
+   "imagewidth": 48,
+   "imageheight": 56,
+   "properties": [
+    {
+     "name": "object_type",
+     "type": "string",
+     "value": "sakura"
+    }
+   ]
+  },
+  {
+   "id": 31,
+   "image": "../Sprites/cherrytree.png",
+   "imagewidth": 48,
+   "imageheight": 56,
+   "properties": [
+    {
+     "name": "object_type",
+     "type": "string",
+     "value": "cherrytree"
+    }
+   ]
+  },
+  {
+   "id": 32,
+   "image": "../Sprites/ore.png",
+   "imagewidth": 14,
+   "imageheight": 12,
+   "properties": [
+    {
+     "name": "object_type",
+     "type": "string",
+     "value": "ore"
     }
    ]
   }

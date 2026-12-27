@@ -89,7 +89,7 @@ partial class Game
         Center(screen == Screen.Pause ? "Pausa" : screen == Screen.Confirm ? "Isso apaga o progresso salvo." : "Costa Verde", 66, 10, Color.LightGray);
         if (screen == Screen.Controls)
         {
-            string[] lines = ["WASD ou setas: andar", "Espaço: atacar     Shift: esquivar", "E: interagir   I: mochila   Q: poção   M: mapa",
+            string[] lines = ["WASD ou setas: andar", "Espaço: atacar     Shift: esquivar", "E: interagir   I: mochila   Q/R: poções   M: mapa",
                 "Tab: objetivos     K: salvar     L: carregar     Esc ou P: pausa", "F11: tela cheia"];
             for (var i = 0; i < lines.Length; i++) Center(lines[i], 90 + i * 18, 10, Color.White);
         }

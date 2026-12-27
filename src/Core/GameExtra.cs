@@ -13,7 +13,7 @@ partial class Game
     static readonly Dictionary<string, string> Names = new()
     {
         ["CV01"] = "Acampamento", ["CV02"] = "Praia", ["CV03"] = "Floresta Baixa", ["CV04"] = "Floresta Profunda",
-        ["CV05"] = "Ruínas", ["CV06"] = "Caverna", ["CV07"] = "Mirante"
+        ["CV05"] = "Ruínas", ["CV06"] = "Caverna", ["CV07"] = "Mirante", ["CV08"] = "Bosque das Cerejeiras"
     };
 
     public void Travel(string dest, Vector2 arrival)
@@ -40,9 +40,11 @@ partial class Game
         if (Count("concha") >= 4 && Flags.Add("botas")) got += " Botas Ligeiras!";
         if (Count("planta") >= 5 && Flags.Add("mapa")) got += " Mapa (tecla M)!";
         if (Crystals >= 3 && Flags.Add("lamina")) got += " Lâmina de Cristal!";
+        if (Flags.Contains("picareta") && Count("minerio") >= 4 && Flags.Add("picareta2")) got += " Picareta de Ferro!";
         string State(string flag, string cost) => Flags.Contains(flag) ? "pronto" : cost;
         Say((got == "" ? "Bancada." : "Criado:" + got) +
-            $" Botas: {State("botas", "4 conchas")}. Mapa: {State("mapa", "5 plantas")}. Lâmina: {State("lamina", "3 cristais")}.");
+            $" Botas: {State("botas", "4 conchas")}. Mapa: {State("mapa", "5 plantas")}. Lâmina: {State("lamina", "3 cristais")}." +
+            $"|Picareta de Ferro: {State("picareta2", "picareta + 4 minérios da caverna")}.");
     }
 
     void DrawMap(Rectangle box)
