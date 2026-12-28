@@ -1,9 +1,9 @@
 # Arquipélago Perdido — Architecture Guide
 
 **Documento:** `ARCHITECTURE.md`  
-**Versão do documento:** `1.4`
+**Versão do documento:** `1.5`
 **Estado:** Diretriz de arquitetura em evolução  
-**Base de referência:** V10 reorganizada, integração dos sete mapas da Costa Verde com Tiled e validação funcional informada pelo responsável em 27/12/2026
+**Base de referência:** estrutura reorganizada, oito mapas da Costa Verde em Tiled, sprites PNG externos e validação das versões 0.12.0 e 0.13.0 informada pelo responsável em 28/12/2026
 
 ---
 
@@ -75,7 +75,7 @@ Esses sistemas devem ser preservados durante a reorganização, salvo quando uma
 
 ### Estado atualizado da V10 e da integração Tiled
 
-A versão de referência mais recente inclui a implementação do carregamento dos sete setores da Costa Verde a partir de mapas editados no Tiled. O histórico do repositório contém a tag `v0.11.0` para essa etapa. O responsável informou que executou e validou os sete setores e que o jogo está funcionando corretamente.
+A versão de referência mais recente contém oito setores da Costa Verde carregados a partir de mapas Tiled. A integração inicial de sete setores foi registrada em `v0.11.0`; o Bosque das Cerejeiras (CV08) foi adicionado posteriormente em `v0.12.0`. O responsável informou que testou as novidades das versões `0.12.0` e `0.13.0` e confirmou seu funcionamento.
 
 A estrutura atual inclui, entre outros elementos, `src/World/Tilemap/MapLoader.cs`, `MapRenderer.cs` e `TileMap.cs`, além dos mapas `.tmj` em `content/Maps/CostaVerde` e dos tilesets em `content/Tilesets`.
 
@@ -84,6 +84,23 @@ A validação funcional acima é registrada com base no teste informado pelo res
 ### Limite da inspeção
 
 A lista acima registra o que foi identificado nos arquivos recebidos e o que foi informado pelo responsável. Não representa uma auditoria completa de todos os comportamentos internos ou uma garantia de ausência de bugs.
+
+### Estado funcional atualizado — 28/12/2026
+
+O conjunto atual da Costa Verde contém oito mapas independentes:
+
+- CV01 — Acampamento
+- CV02 — Praia
+- CV03 — Floresta Baixa
+- CV04 — Floresta Profunda
+- CV05 — Ruínas
+- CV06 — Caverna
+- CV07 — Mirante
+- CV08 — Bosque das Cerejeiras
+
+As novidades registradas no changelog das versões `0.12.0` e `0.13.0` — sprites PNG externos com fallback, CV08, cerejas e poção de cereja, Picareta de Ferro, minério, abertura do caminho leste, dragões, gato do acampamento, ajustes de interface, dash e mapa-múndi — foram testadas pelo responsável, conforme informado em 28/12/2026.
+
+Este registro representa validação pelo responsável do projeto; não é uma certificação independente de todos os casos de uso possíveis.
 
 ## 4. Decisões técnicas e artísticas aprovadas
 
@@ -311,7 +328,7 @@ A situação deve ser atualizada após cada etapa de reorganização, com base n
 - Tile base: 16 × 16 pixels.
 - Arquivos de mapa: JSON do Tiled (`.tmj`).
 - Camadas de tiles: arrays JSON, sem exportação CSV.
-- Os sete setores da Costa Verde já estão criados e carregados pelo jogo; o responsável informou que validou sua execução.
+- Os oito setores da Costa Verde já estão criados e carregados pelo jogo; o responsável informou que testou as novidades das versões 0.12.0 e 0.13.0.
 - Cada setor será um mapa/arquivo independente.
 - Os mapas terão identificadores estáveis para transições e salvamento.
 
@@ -476,7 +493,7 @@ A migração será completa em termos de estrutura, mas feita em etapas controla
 - Implementar objetos, colisões e transições.
 - Validar desempenho e alinhamento.
 
-**Resultado registrado:** os sete setores da Costa Verde estão no Tiled e o responsável informou que validou a execução e as transições. A implementação está registrada no histórico como `v0.11.0`.
+**Resultado registrado:** os oito setores da Costa Verde estão no Tiled e o responsável informou que validou a execução e as transições. A implementação está registrada no histórico como `v0.11.0`.
 
 ### Fase 4 — Padrão visual e recursos — próxima etapa
 
@@ -541,8 +558,10 @@ Essas decisões serão tomadas quando houver um caso concreto para avaliar.
 | 27/12/2026 | Manter o padrão visual detalhado em `ART_GUIDE.md`, sem definir paleta e acabamento antes da avaliação dos recursos atuais | Diretriz aprovada; detalhes pendentes |
 | 27/12/2026 | Utilizar tiles de terreno de 16 × 16 pixels e sprites de tamanhos variados | Aprovada |
 | 27/12/2026 | Adotar pixel art clássico combinado com estilização, contornos seletivos, cores vibrantes equilibradas e sombras simples | Aprovada |
+| 28/12/2026 | Registrar o CV08 como oitavo setor da Costa Verde e considerar testadas as novidades das versões 0.12.0 e 0.13.0 | Informado e validado pelo responsável |
+| 28/12/2026 | Consolidar regras práticas de produção visual e pipeline de sprites PNG no ART_GUIDE.md | Documentado; paleta cromática final ainda pendente |
 | 27/12/2026 | Reorganizar a estrutura completa antes de expandir conteúdo | Aprovada |
-| 27/12/2026 | Usar o Acampamento CV01 como cena-piloto para validar a aplicação do padrão visual aprovado | Próxima etapa |
+| 27/12/2026 | Usar o Acampamento CV01 como cena-piloto para validar a aplicação do padrão visual aprovado | Diretriz de produção; paleta e folha de referência ainda pendentes |
 | 27/12/2026 | Preservar os sistemas já testados e aprovados | Aprovada |
 | 27/12/2026 | Adotar `MAJOR.MINOR.PATCH` para o jogo, versão independente para documentos e Git com tags para marcos estáveis | Aprovada |
 | 27/12/2026 | Registrar que a reorganização V10 foi testada pelo responsável | Teste informado pelo responsável; detalhes de validação não especificados neste documento |

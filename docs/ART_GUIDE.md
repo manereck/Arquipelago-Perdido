@@ -1,108 +1,146 @@
 # Guia visual — Arquipélago Perdido
 
 **Documento:** `ART_GUIDE.md`  
-**Versão:** `0.1` (inventário inicial; decisões visuais detalhadas pendentes)  
-**Estado:** rascunho de trabalho  
-**Base:** recursos presentes no pacote de referência da Costa Verde.
+**Versão:** `0.3`  
+**Estado:** padrão visual-base aprovado e consolidado; especificações cromáticas e de animação continuam em desenvolvimento.  
+**Base:** recursos presentes no pacote de referência, incluindo os oito setores da Costa Verde e sprites PNG externos.
+
+---
 
 ## 1. Objetivo
 
-Este documento será a referência para manter consistência visual entre tiles, personagens, objetos, inimigos, efeitos e interfaces. Ele separa fatos já confirmados de regras que ainda precisam ser discutidas e aprovadas.
+Este documento define a linguagem visual comum de Arquipélago Perdido e orienta a criação, revisão e integração de tiles, personagens, objetos, inimigos, efeitos e interfaces.
+
+O guia diferencia:
+- **Direção aprovada:** decisões que devem orientar a produção.
+- **Especificações pendentes:** detalhes que ainda precisam de exemplos concretos e aprovação.
+- **Inventário existente:** recursos que já estão no projeto, sem pressupor que todos estejam finalizados.
 
 ## 2. Direção visual aprovada
 
-A linguagem visual de Arquipélago Perdido combina **pixel art clássico** com **estilização de formas e cores**. A intenção é manter a leitura simples e acolhedora do pixel art clássico, acrescentando personalidade por meio de silhuetas marcantes, formas definidas e cores expressivas. Não buscamos excesso de realismo nem excesso de textura.
+A linguagem visual combina **pixel art clássico** com **pixel art estilizado**. O jogo deve manter leitura simples e acolhedora, acrescentando personalidade por meio de formas definidas, silhuetas marcantes e cores expressivas. Não buscamos realismo excessivo nem excesso de textura.
 
-Decisões aprovadas:
+### 2.1 Decisões aprovadas
 
-- **Estilo geral:** mistura de pixel art clássico com pixel art estilizado.
-- **Contornos:** seletivos; usar contorno quando ajudar a separar a silhueta ou aumentar a leitura, sem contornar obrigatoriamente todos os elementos.
-- **Paleta:** cores vibrantes, mas equilibradas. O contraste deve ajudar a distinguir materiais, objetos e planos sem tornar a cena visualmente cansativa.
-- **Iluminação e sombras:** simples, com poucos tons e leitura clara. Efeitos de iluminação dinâmica não são requisito do padrão inicial.
-- **Tile base do terreno:** 16 × 16 pixels.
-- **Dimensões de sprites e objetos:** variáveis; não precisam ser múltiplos de 16.
-- **Prioridades:** silhuetas claras, formas reconhecíveis, detalhes controlados e boa leitura durante a exploração.
-- **Identidade das ilhas:** cada ilha pode ter paleta e elementos ambientais próprios, mantendo a linguagem visual comum do jogo.
+| Elemento | Padrão |
+|---|---|
+| Estilo | Pixel art clássico + estilizado |
+| Contornos | Seletivos; usar quando melhorarem a separação e a leitura |
+| Paleta | Cores vibrantes, mas equilibradas |
+| Iluminação | Simples |
+| Sombras | Poucos tons, com leitura clara |
+| Tile-base do terreno | 16 × 16 pixels |
+| Sprites e objetos | Dimensões variadas, conforme função e silhueta |
 
-### 2.1 Regras práticas de aplicação
+Cada ilha ou bioma pode ter identidade cromática própria, desde que mantenha a mesma linguagem de formas, contraste e acabamento.
 
-- Reservar os contornos mais escuros para separar formas, definir volumes ou destacar elementos que precisem de leitura imediata.
-- Evitar contornar indiscriminadamente cada pixel, folha ou detalhe pequeno.
-- Usar variações de cor para diferenciar planos e materiais, em vez de depender apenas de linhas externas.
-- Manter uma hierarquia simples de tons: base, sombra e, quando necessário, luz.
-- Usar cores vibrantes com intenção; elementos próximos devem continuar distinguíveis.
-- Manter o personagem legível sobre grama, areia, água e áreas de vegetação densa.
-- Evitar ruído visual excessivo em superfícies grandes, especialmente no terreno repetido.
+### 2.2 Forma e contorno
 
-## 3. Inventário visual existente
+- Priorizar silhuetas simples e reconhecíveis na escala normal do jogo.
+- Usar contornos escuros seletivamente: em silhuetas, separações de planos ou pontos que precisem de destaque.
+- Não contornar automaticamente todos os objetos ou detalhes internos.
+- Diferenciar materiais e volumes também por blocos de cor.
+- Evitar detalhes mínimos que desapareçam ou criem ruído durante o movimento.
 
-### 3.1 Tilesets
+### 2.3 Cor
 
-| Recurso | Dimensão da imagem | Configuração observada |
-|---|---:|---|
-| `content/Tilesets/terreno.png` | 128 × 32 px | Grade de 8 colunas × 2 linhas, tiles de 16 × 16 px (16 tiles declarados no TSJ). |
-| `content/Tilesets/objetos.tsj` | Coleção de imagens | Tileset de coleção de imagens, com 30 tiles declarados. |
+- Usar cores vibrantes com equilíbrio; não aplicar saturação máxima a todos os elementos.
+- Reservar contrastes fortes para personagem, interações, itens coletáveis, perigos e pontos de interesse.
+- Manter grandes áreas de terreno relativamente calmas para permitir que personagens e objetos se destaquem.
+- Diferenciar materiais próximos por matiz, luminosidade ou saturação, e não apenas pelo contorno.
+- Permitir paletas específicas por bioma, mantendo coerência de contraste e acabamento.
 
-### 3.2 Sprites existentes
+### 2.4 Luz e sombra
 
-As dimensões abaixo foram lidas dos PNGs presentes em `content/Sprites`. Elas descrevem os arquivos atuais, não estabelecem dimensões obrigatórias para novos sprites.
+- Priorizar sombreamento simples, normalmente com cor-base e uma sombra.
+- Acrescentar um tom de luz somente quando ajudar a explicar a forma.
+- Manter direção de luz consistente dentro de um mesmo conjunto de recursos.
+- Sombras projetadas devem ser discretas e não podem ser confundidas com obstáculos ou áreas sólidas.
+- Iluminação dinâmica complexa não é requisito do padrão visual-base atual.
 
-| Arquivo | Dimensão | Arquivo | Dimensão |
-|---|---:|---|---:|
-| `archaeologist.png` | 16 × 24 | `engineer.png` | 16 × 24 |
-| `artifact.png` | 12 × 10 | `boat.png` | 88 × 58 |
-| `boulder.png` | 48 × 50 | `breakable.png` | 48 × 50 |
-| `chest.png` | 18 × 14 | `crystal.png` | 12 × 10 |
-| `d_bush.png` | 18 × 13 | `d_flower.png` | 9 × 9 |
-| `d_glow.png` | 11 × 10 | `d_mushroom.png` | 9 × 9 |
-| `d_pebble.png` | 10 × 6 | `d_rubble.png` | 16 × 9 |
-| `d_stalagmite.png` | 9 × 18 | `d_star.png` | 9 × 9 |
-| `d_tuft.png` | 8 × 8 | `gate.png` | 48 × 50 |
-| `herb.png` | 12 × 12 | `lever.png` | 14 × 20 |
-| `palm.png` | 44 × 50 | `pillar.png` | 22 × 46 |
-| `plant.png` | 16 × 16 | `rock.png` | 20 × 14 |
-| `save.png` | 18 × 28 | `shell.png` | 10 × 7 |
-| `stele.png` | 16 × 24 | `table.png` | 32 × 20 |
-| `tent.png` | 56 × 38 | `tree.png` | 44 × 54 |
+### 2.5 Pixel e escala
 
-## 4. Processo para definir o padrão visual
+- O terreno utiliza tile-base de 16 × 16 pixels.
+- Sprites podem ter dimensões variadas; não devem ser forçados a caber em 16 × 16.
+- Preservar nitidez e aparência pixelada; evitar redimensionamento fracionário que borre os pixels.
+- Avaliar os recursos na escala real do jogo, não somente ampliados no editor.
+- Manter pontos de apoio, origem visual e alinhamento coerentes para objetos posicionados no mundo.
 
-As regras abaixo são uma sequência de trabalho proposta, não decisões artísticas já aprovadas.
+### 2.6 Leitura e hierarquia
 
-1. **Auditar os recursos atuais:** observar terreno, vegetação, objetos, personagens e referências usadas no Tiled; separar o que será mantido, ajustado ou substituído.
-2. **Definir escala e proporções:** comparar tamanho do personagem com árvores, portas, pedras, construções e largura de caminhos dentro do jogo.
-3. **Definir paleta:** escolher cores-base e variações para areia, grama, água, rocha, madeira e vegetação da Costa Verde.
-4. **Definir acabamento:** decidir contorno, quantidade de tons por material, direção da luz, sombras e nível de detalhe.
-5. **Definir leitura do cenário:** garantir contraste entre chão caminhável, obstáculos, água, objetos interativos e elementos decorativos.
-6. **Criar uma cena-piloto:** aplicar as regras em uma área pequena do Acampamento ou da Praia, sem refazer os sete mapas de uma vez.
-7. **Validar no jogo:** observar a cena na escala real, com o personagem em movimento, e só então aprovar as regras para produção em maior escala.
+- O jogador deve continuar distinguível sobre grama, areia, caminhos e vegetação.
+- Caminhos, obstáculos, água, objetos interativos e decoração precisam ser visualmente distinguíveis.
+- Itens coletáveis e perigos devem ter leitura clara sem depender exclusivamente do HUD.
+- Evitar excesso de flores, partículas, marcas e microtexturas em áreas extensas.
+- Árvores, tendas, rochas e estruturas devem ter silhuetas legíveis sem esconder informações essenciais.
 
-## 5. Decisões pendentes
+## 3. Pipeline atual de recursos
 
-- Códigos de cores e paleta definitiva da Costa Verde.
-- Proporções finais do personagem e dos NPCs.
-- Paletas específicas para areia, grama, água, rocha, madeira e vegetação.
-- Quantidade exata de tons por material e exemplos de aplicação.
-- Direção específica da luz nas cenas e nos sprites.
+O projeto utiliza sprites PNG individuais em `content/Sprites/`. O sistema visual procura os arquivos esperados e mantém desenhos de fallback em `Art.cs` quando um PNG correspondente não está disponível.
+
+Regras para esse pipeline:
+
+- Preservar transparência quando ela fizer parte do recurso.
+- Manter nomes de arquivo consistentes com as chaves esperadas pelo jogo.
+- Dimensões são variáveis; não redimensionar todos os sprites para 16 × 16.
+- Ao alterar dimensões de um sprite usado no Tiled, revisar o tileset de coleção `objetos.tsj`, a posição de origem e as dimensões de colisão/interação relacionadas.
+- Evitar duplicatas que diferem apenas por maiúsculas/minúsculas.
+- Antes de remover um PNG, verificar se o jogo depende dele e se o fallback é visualmente aceitável.
+
+O tileset de terreno continua separado dos sprites individuais e utiliza a grade de 16 × 16 pixels. O Tiled também utiliza um tileset de coleção de imagens para objetos.
+
+## 4. Inventário visual atual
+
+O pacote de referência analisado contém 53 arquivos PNG em `content/Sprites/`, além do tileset de terreno `content/Tilesets/terreno.png` e do tileset de coleção `content/Tilesets/objetos.tsj`.
+
+O inventário é uma fotografia do estado atual do projeto, não uma lista de dimensões obrigatórias nem uma certificação de que cada recurso já atende integralmente ao padrão.
+
+Ao acrescentar novos recursos, atualizar este inventário quando isso ajudar a rastrear dependências, famílias visuais ou arquivos que precisam de revisão.
+
+## 5. Especificações ainda pendentes
+
+A direção visual geral está aprovada, mas os seguintes detalhes ainda precisam de exemplos concretos:
+
+- Paleta definitiva da Costa Verde, com códigos de cor para grama, areia, água, terra, rocha, madeira e vegetação.
+- Proporções de referência para jogador, NPCs, inimigos, árvores e construções.
+- Direção exata da luz e padrão de sombra por família de recursos.
 - Densidade de detalhes por tile e por sprite.
-- Padrão de animação: quadros, duração e consistência entre personagens.
-- Critérios de contraste para elementos interativos e obstáculos.
-- Se os recursos atuais serão mantidos, retrabalhados ou substituídos.
+- Padrão de animação: quantidade de quadros, duração, pivô e organização de spritesheets.
+- Critérios específicos de contraste para interações, itens coletáveis e perigos.
+- Quais recursos existentes serão mantidos, retrabalhados ou substituídos.
 
-Nenhum desses itens deve ser tratado como fechado até ser discutido e aprovado pelo responsável pelo projeto.
+Não presumir que todos os recursos atuais já atendem integralmente ao padrão. Eles são o ponto de partida para a avaliação.
 
-## 6. Critério de aprovação visual
+## 6. Critérios de aprovação de novos recursos
 
-Um padrão visual só será considerado aprovado quando:
+Um recurso ou conjunto visual deve ser aprovado quando:
 
-- a cena-piloto estiver coerente com a mistura de pixel art clássico e estilizado;
-- o personagem e os objetos tiverem escala legível;
-- caminhos, obstáculos e interações forem fáceis de distinguir;
-- os elementos continuarem legíveis durante o movimento;
-- o responsável pelo projeto aprovar o resultado dentro do jogo.
+- respeitar a direção de pixel art clássico + estilizado;
+- usar contornos seletivos, cores vibrantes equilibradas e sombras simples;
+- apresentar silhueta e função reconhecíveis na escala real do jogo;
+- manter contraste adequado com o terreno e com os elementos próximos;
+- não introduzir ruído visual excessivo;
+- funcionar visualmente durante o movimento e nas condições reais do jogo;
+- ser aprovado pelo responsável pelo projeto.
 
-## 7. Próxima etapa visual
+## 7. Próxima etapa de consolidação visual
 
-Usar o Acampamento CV01 como cena-piloto. A avaliação deve começar pelos recursos existentes, sem substituição automática. O piloto deve estabelecer exemplos de grama, transições de terreno, flores, arbustos, árvores, pedras, estruturas do acampamento e personagens. A direção aprovada neste documento define a linguagem visual, mas não obriga a refazer os recursos atuais.
+Usar o Acampamento CV01 como cena-piloto. Selecionar uma pequena amostra representativa:
 
-Aprovar a aplicação no jogo, na escala real e com o personagem em movimento, antes de propagar o padrão aos demais setores.
+1. grama e variações de terreno;
+2. transição entre grama e areia;
+3. árvore e arbusto;
+4. pedra;
+5. estrutura do acampamento;
+6. personagem e NPC.
+
+Fluxo recomendado:
+
+1. Selecionar recursos atuais que representem bem a direção aprovada.
+2. Avaliar forma, contorno, cor, sombra e contraste na escala real.
+3. Definir uma paleta-base com amostras concretas.
+4. Ajustar apenas os recursos necessários, sem refazer tudo por princípio.
+5. Validar a cena no jogo com o personagem em movimento.
+6. Registrar exemplos aprovados neste guia antes de propagar o padrão aos outros setores.
+
+A direção visual geral está consolidada. Esta etapa transforma a direção em uma referência visual reproduzível para a produção de novos recursos.

@@ -1,12 +1,28 @@
 # Changelog — Arquipélago Perdido
 
+## [Documentação 1.5] — 2026-12-28
+
+### Atualizado
+- README alinhado ao estado atual de oito setores da Costa Verde e ao pipeline de sprites PNG com fallback em `Art.cs`.
+- `docs/ARCHITECTURE.md` atualizado para a versão 1.5: CV08, estado das versões 0.12.0 e 0.13.0 e validação informada pelo responsável.
+- `docs/ART_GUIDE.md` atualizado para a versão 0.3, consolidando regras de forma, contorno, cor, luz/sombra, escala, leitura e uso de PNGs.
+- `docs/MAP_GUIDE.md` atualizado para registrar os oito mapas e esclarecer a mensagem desatualizada do `MapLoader` sobre CSV.
+
+### Testado
+- O responsável pelo projeto informou que testou as novidades das versões 0.12.0 e 0.13.0 e confirmou o funcionamento.
+
+### Limites desta atualização
+- Nenhum código, mapa ou sprite foi alterado.
+- A paleta definitiva da Costa Verde e a folha de referência visual ainda precisam ser definidas.
+- A mensagem incorreta no código do `MapLoader` foi documentada, mas não corrigida nesta atualização.
+
 ## [Jogo 0.13.0] — 2026-12-27
 
 ### Implementado
 - Dragões, gato do acampamento, nova interface, bônus de velocidade no dash, entrada da caverna e mapa-múndi (M).
 
-### Estado
-- Aguardando teste do responsável pelo projeto.
+### Testado
+- Responsável pelo projeto informou que testou as novidades e confirmou o funcionamento.
 
 ## [Jogo 0.12.0] — 2026-12-27
 
@@ -15,8 +31,8 @@
 - Bosque das Cerejeiras (CV08), cerejas e poção de cereja.
 - Picareta de Ferro, minério na caverna e abertura do caminho leste da praia.
 
-### Estado
-- Aguardando teste do responsável pelo projeto.
+### Testado
+- Responsável pelo projeto informou que testou as novidades e confirmou o funcionamento.
 
 ## [Documentação 1.4] — 2026-12-27
 

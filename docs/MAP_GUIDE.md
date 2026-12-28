@@ -2,6 +2,8 @@
 
 Os oito setores da Costa Verde ficam em `content/Maps/CostaVerde`. Abra os arquivos `.tmj` no Tiled, edite e salve. Depois execute o jogo para conferir o resultado.
 
+A Costa Verde possui atualmente oito mapas: CV01 Acampamento, CV02 Praia, CV03 Floresta Baixa, CV04 Floresta Profunda, CV05 Ruínas, CV06 Caverna, CV07 Mirante e CV08 Bosque das Cerejeiras. O CV08 conecta-se à Praia (CV02).
+
 ## Configuração obrigatória
 
 - Orientação: **Orthogonal**.
@@ -36,6 +38,12 @@ Os tipos atualmente documentados incluem: `message`, `research_table`, `bench`, 
 ## Recursos visuais
 
 O jogo desenha cada sprite a partir de `content/Sprites/<nome>.png`; se o arquivo não existir, usa o desenho de `Art.cs`. Ao mudar o tamanho de um PNG usado no Tiled, atualize também o tileset `objetos` e confira a colisão (`solid_w`, `solid_h`).
+
+## Observação sobre a mensagem do MapLoader
+
+No código analisado, o `MapLoader` verifica se os dados da camada são um array JSON (`JsonValueKind.Array`), mas a mensagem de erro dessa validação ainda recomenda salvar a camada em CSV. A mensagem está desatualizada e contradiz o comportamento real do carregador e as regras deste guia. **Continue usando arrays JSON nos arquivos `.tmj`; não converta para CSV.**
+
+A correção dessa mensagem pertence a uma alteração de código separada. Nenhum código foi alterado nesta atualização documental.
 
 ## Fluxo seguro de edição
 
